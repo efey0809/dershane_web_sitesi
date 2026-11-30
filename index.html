@@ -381,43 +381,66 @@
               </div>
 
               <!-- Sağ: Sadeleştirilmiş Randevu & Ön Kayıt Formu -->
-              <form class="clean-form" data-contact-form="Bolu Merkez VIP Şubesi">
-                <h3>Bolu Şubesi Ücretsiz Tanışma &amp; Bilgi Formu</h3>
-                <p>Sınıflarımızı gezmek, Türkiye Geneli deneme kulübüne katılmak veya seviye tespit görüşmesi için bilgilerinizi bırakın.</p>
-
-                <div class="field-group">
-                  <label for="boluFullName">Öğrenci veya Veli Adı Soyadı</label>
-                  <input type="text" id="boluFullName" name="fullName" required placeholder="Adınız Soyadınız" />
-                </div>
+              <form class="clean-form" data-contact-form="Bolu Merkez VIP Şubesi" data-branch-key="bolu">
+                <h3>Bolu Şubesi Randevu &amp; Ön Kayıt Oluştur</h3>
+                <p>VIP sınıflarımızı gezmek, seviye tespit görüşmesi yapmak veya kayıt bilgisi almak için gün ve saat seçin.</p>
 
                 <div class="field-row">
+                  <div class="field-group">
+                    <label for="boluFullName">Öğrenci / Veli Adı Soyadı</label>
+                    <input type="text" id="boluFullName" name="fullName" required placeholder="Adınız Soyadınız" />
+                  </div>
                   <div class="field-group">
                     <label for="boluPhoneInput">Telefon Numarası</label>
                     <input type="tel" id="boluPhoneInput" name="phone" required placeholder="05XX XXX XX XX" />
                   </div>
+                </div>
+
+                <div class="field-row">
                   <div class="field-group">
                     <label for="boluGradeSelect">Sınıf / Kademe</label>
                     <select id="boluGradeSelect" name="grade" required>
                       <option value="">Seçiniz...</option>
                       <option value="8. Sınıf (LGS VIP)">8. Sınıf (LGS VIP)</option>
-                      <option value="5-6-7. Sınıf (Ortaokul VIP)">5, 6 veya 7. Sınıf (Ortaokul VIP)</option>
-                      <option value="12. Sınıf / Mezun (YKS VIP)">12. Sınıf veya Mezun (YKS VIP)</option>
-                      <option value="9-10-11. Sınıf (Lise VIP)">9, 10 veya 11. Sınıf (Lise VIP)</option>
+                      <option value="7. Sınıf (Erken LGS VIP)">7. Sınıf (Erken LGS VIP)</option>
+                      <option value="5 / 6. Sınıf (Ortaokul VIP)">5 veya 6. Sınıf (Ortaokul VIP)</option>
+                      <option value="12. Sınıf - Sayısal (YKS VIP)">12. Sınıf - Sayısal (YKS VIP)</option>
+                      <option value="12. Sınıf - Eşit Ağırlık (YKS VIP)">12. Sınıf - Eşit Ağırlık (YKS VIP)</option>
+                      <option value="Mezun (YKS Tam Gün VIP)">Mezun (YKS Tam Gün VIP)</option>
+                      <option value="11. Sınıf (TYT-AYT VIP)">11. Sınıf (TYT-AYT VIP)</option>
+                      <option value="9 / 10. Sınıf (Lise VIP)">9 veya 10. Sınıf (Lise VIP)</option>
+                    </select>
+                  </div>
+                  <div class="field-group">
+                    <label for="boluTopicSelect">Randevu Konusu</label>
+                    <select id="boluTopicSelect" name="topic">
+                      <option value="Ücretsiz Seviye Tespit & Koçluk Randevusu">Ücretsiz Seviye Tespit &amp; Koçluk</option>
+                      <option value="VIP Dershane Kayıt & Ücret Görüşmesi">VIP Dershane Kayıt &amp; Ücret Görüşmesi</option>
+                      <option value="Türkiye Geneli Deneme Kulübü Kaydı">Türkiye Geneli Deneme Kulübü Kaydı</option>
                     </select>
                   </div>
                 </div>
 
-                <div class="field-group">
-                  <label for="boluTopicSelect">İlgilendiğiniz Konu</label>
-                  <select id="boluTopicSelect" name="topic">
-                    <option value="VIP Dershane Kayıt & Ücret Bilgisi">VIP Dershane Kayıt &amp; Ücret Bilgisi</option>
-                    <option value="Türkiye Geneli Deneme Sınavları Kulübü">Türkiye Geneli Deneme Sınavları Kulübü</option>
-                    <option value="Ücretsiz Seviye Tespit & Koçluk Randevusu">Ücretsiz Seviye Tespit &amp; Koçluk Randevusu</option>
-                  </select>
+                <div class="field-row">
+                  <div class="field-group">
+                    <label for="boluDateInput">Tercih Edilen Randevu Günü</label>
+                    <input type="date" id="boluDateInput" name="preferredDate" required />
+                  </div>
+                  <div class="field-group">
+                    <label for="boluTimeSelect">Tercih Edilen Saat</label>
+                    <select id="boluTimeSelect" name="preferredTime" required>
+                      <option value="10:00">10:00</option>
+                      <option value="11:30">11:30</option>
+                      <option value="13:30">13:30</option>
+                      <option value="15:00">15:00</option>
+                      <option value="16:30">16:30</option>
+                      <option value="18:00">18:00</option>
+                    </select>
+                  </div>
                 </div>
 
                 <button type="submit" class="btn btn--primary btn--full">
-                  Bolu Şubesi Randevu Talebi Gönder
+                  Bolu Şubesi Randevuyu Oluştur
                 </button>
                 <div class="form-status" aria-live="polite"></div>
               </form>
@@ -753,43 +776,66 @@
               </div>
 
               <!-- Sağ: Sadeleştirilmiş Randevu & Ön Kayıt Formu -->
-              <form class="clean-form" data-contact-form="Gerede VIP Şubesi">
-                <h3>Gerede Şubesi Ücretsiz Tanışma &amp; Bilgi Formu</h3>
-                <p>Gerede şubemizi ziyaret etmek, Türkiye Geneli sınavlara katılmak veya seviye tespit görüşmesi için bilgilerinizi bırakın.</p>
-
-                <div class="field-group">
-                  <label for="geredeFullName">Öğrenci veya Veli Adı Soyadı</label>
-                  <input type="text" id="geredeFullName" name="fullName" required placeholder="Adınız Soyadınız" />
-                </div>
+              <form class="clean-form" data-contact-form="Gerede VIP Şubesi" data-branch-key="gerede">
+                <h3>Gerede Şubesi Randevu &amp; Ön Kayıt Oluştur</h3>
+                <p>Gerede şubemizi ziyaret etmek, seviye tespit görüşmesi yapmak veya kayıt bilgisi almak için gün ve saat seçin.</p>
 
                 <div class="field-row">
+                  <div class="field-group">
+                    <label for="geredeFullName">Öğrenci / Veli Adı Soyadı</label>
+                    <input type="text" id="geredeFullName" name="fullName" required placeholder="Adınız Soyadınız" />
+                  </div>
                   <div class="field-group">
                     <label for="geredePhoneInput">Telefon Numarası</label>
                     <input type="tel" id="geredePhoneInput" name="phone" required placeholder="05XX XXX XX XX" />
                   </div>
+                </div>
+
+                <div class="field-row">
                   <div class="field-group">
                     <label for="geredeGradeSelect">Sınıf / Kademe</label>
                     <select id="geredeGradeSelect" name="grade" required>
                       <option value="">Seçiniz...</option>
                       <option value="8. Sınıf (LGS VIP)">8. Sınıf (LGS VIP)</option>
-                      <option value="5-6-7. Sınıf (Ortaokul VIP)">5, 6 veya 7. Sınıf (Ortaokul VIP)</option>
-                      <option value="12. Sınıf / Mezun (YKS VIP)">12. Sınıf veya Mezun (YKS VIP)</option>
-                      <option value="9-10-11. Sınıf (Lise VIP)">9, 10 veya 11. Sınıf (Lise VIP)</option>
+                      <option value="7. Sınıf (Erken LGS VIP)">7. Sınıf (Erken LGS VIP)</option>
+                      <option value="5 / 6. Sınıf (Ortaokul VIP)">5 veya 6. Sınıf (Ortaokul VIP)</option>
+                      <option value="12. Sınıf - Sayısal (YKS VIP)">12. Sınıf - Sayısal (YKS VIP)</option>
+                      <option value="12. Sınıf - Eşit Ağırlık (YKS VIP)">12. Sınıf - Eşit Ağırlık (YKS VIP)</option>
+                      <option value="Mezun (YKS Tam Gün VIP)">Mezun (YKS Tam Gün VIP)</option>
+                      <option value="11. Sınıf (TYT-AYT VIP)">11. Sınıf (TYT-AYT VIP)</option>
+                      <option value="9 / 10. Sınıf (Lise VIP)">9 veya 10. Sınıf (Lise VIP)</option>
+                    </select>
+                  </div>
+                  <div class="field-group">
+                    <label for="geredeTopicSelect">Randevu Konusu</label>
+                    <select id="geredeTopicSelect" name="topic">
+                      <option value="Ücretsiz Seviye Tespit & Koçluk Randevusu">Ücretsiz Seviye Tespit &amp; Koçluk</option>
+                      <option value="VIP Dershane Kayıt & Ücret Görüşmesi">VIP Dershane Kayıt &amp; Ücret Görüşmesi</option>
+                      <option value="Türkiye Geneli Deneme Kulübü Kaydı">Türkiye Geneli Deneme Kulübü Kaydı</option>
                     </select>
                   </div>
                 </div>
 
-                <div class="field-group">
-                  <label for="geredeTopicSelect">İlgilendiğiniz Konu</label>
-                  <select id="geredeTopicSelect" name="topic">
-                    <option value="VIP Dershane Kayıt & Ücret Bilgisi">VIP Dershane Kayıt &amp; Ücret Bilgisi</option>
-                    <option value="Türkiye Geneli Deneme Sınavları Kulübü">Türkiye Geneli Deneme Sınavları Kulübü</option>
-                    <option value="Ücretsiz Seviye Tespit & Koçluk Randevusu">Ücretsiz Seviye Tespit &amp; Koçluk Randevusu</option>
-                  </select>
+                <div class="field-row">
+                  <div class="field-group">
+                    <label for="geredeDateInput">Tercih Edilen Randevu Günü</label>
+                    <input type="date" id="geredeDateInput" name="preferredDate" required />
+                  </div>
+                  <div class="field-group">
+                    <label for="geredeTimeSelect">Tercih Edilen Saat</label>
+                    <select id="geredeTimeSelect" name="preferredTime" required>
+                      <option value="10:00">10:00</option>
+                      <option value="11:30">11:30</option>
+                      <option value="13:30">13:30</option>
+                      <option value="15:00">15:00</option>
+                      <option value="16:30">16:30</option>
+                      <option value="18:00">18:00</option>
+                    </select>
+                  </div>
                 </div>
 
                 <button type="submit" class="btn btn--primary btn--full">
-                  Gerede Şubesi Randevu Talebi Gönder
+                  Gerede Şubesi Randevuyu Oluştur
                 </button>
                 <div class="form-status" aria-live="polite"></div>
               </form>
@@ -816,7 +862,7 @@
       <button type="button" class="modal-close" id="closeExamModal" aria-label="Kapat">✕</button>
       <span class="modal-kicker">TÜRKİYE GENELİ SINAV MERKEZİ</span>
       <h3 id="examModalTitle">Sınav Ön Kayıt &amp; Giriş Belgesi</h3>
-      <p class="modal-sub">Seçtiğiniz şubemizde sınava katılmak için bilgilerinizi girin.</p>
+      <p class="modal-sub">Seçtiğiniz şubemizde sınava katılmak ve kitapçığınızı ayırtmak için bilgilerinizi girin.</p>
 
       <form id="examRegistrationForm" class="modal-form">
         <div class="field-row">
@@ -836,7 +882,7 @@
         <div class="field-row">
           <div class="field-group">
             <label for="modalStudentName">Öğrenci Adı Soyadı</label>
-            <input type="text" id="modalStudentName" name="studentName" required placeholder="Ad Soyad" />
+            <input type="text" id="modalStudentName" name="studentName" required placeholder="Örn: Ahmet Yılmaz" />
           </div>
           <div class="field-group">
             <label for="modalStudentPhone">Veli / Öğrenci Telefonu</label>
@@ -846,44 +892,68 @@
 
         <div class="field-row">
           <div class="field-group">
-            <label for="modalStudentGrade">Sınıf Düzeyi</label>
+            <label for="modalStudentGrade">Sınıf &amp; Kitapçık Alanı</label>
             <select id="modalStudentGrade" name="studentGrade" required>
               <option value="8. Sınıf (LGS)">8. Sınıf (LGS)</option>
-              <option value="7. Sınıf">7. Sınıf</option>
-              <option value="5 / 6. Sınıf">5 / 6. Sınıf</option>
-              <option value="12. Sınıf (YKS)">12. Sınıf (YKS)</option>
-              <option value="Mezun (YKS)">Mezun (YKS)</option>
-              <option value="11. Sınıf">11. Sınıf</option>
-              <option value="9 / 10. Sınıf">9 / 10. Sınıf</option>
+              <option value="7. Sınıf (Ortaokul)">7. Sınıf (Ortaokul)</option>
+              <option value="5 / 6. Sınıf (Ortaokul)">5 veya 6. Sınıf (Ortaokul)</option>
+              <option value="12. Sınıf - Sayısal (TYT-AYT)">12. Sınıf - Sayısal (TYT-AYT)</option>
+              <option value="12. Sınıf - Eşit Ağırlık (TYT-AYT)">12. Sınıf - Eşit Ağırlık (TYT-AYT)</option>
+              <option value="12. Sınıf - Sözel (TYT-AYT)">12. Sınıf - Sözel (TYT-AYT)</option>
+              <option value="Mezun - Sayısal (TYT-AYT)">Mezun - Sayısal (TYT-AYT)</option>
+              <option value="Mezun - Eşit Ağırlık (TYT-AYT)">Mezun - Eşit Ağırlık (TYT-AYT)</option>
+              <option value="11. Sınıf - Sayısal / EA">11. Sınıf - Sayısal / EA</option>
+              <option value="9 / 10. Sınıf (Lise)">9 veya 10. Sınıf (Lise)</option>
             </select>
           </div>
           <div class="field-group">
-            <label for="modalSessionSelect">Oturum Tercihi</label>
-            <select id="modalSessionSelect" name="session" required>
-              <option value="Cumartesi Sabah (09:30)">Cumartesi Sabah (09:30)</option>
-              <option value="Cumartesi Öğleden Sonra (14:00)">Cumartesi Öğleden Sonra (14:00)</option>
-              <option value="Pazar Sabah (10:00)">Pazar Sabah (10:00)</option>
-            </select>
+            <label for="modalStudentSchool">Mevcut Okulu</label>
+            <input type="text" id="modalStudentSchool" name="studentSchool" required placeholder="Örn: Bolu Fen Lisesi / Gerede AL" />
           </div>
         </div>
 
-        <button type="submit" class="btn btn--gold btn--full">
-          Sınav Kaydını Tamamla
+        <div class="field-group">
+          <label for="modalSessionSelect">Tercih Edilen Sınav Oturumu</label>
+          <select id="modalSessionSelect" name="session" required>
+            <option value="Cumartesi Sabah Oturumu (09:30)">Cumartesi Sabah Oturumu (09:30)</option>
+            <option value="Cumartesi Öğleden Sonra (14:00)">Cumartesi Öğleden Sonra (14:00)</option>
+            <option value="Pazar Sabah Oturumu (10:00)">Pazar Sabah Oturumu (10:00)</option>
+          </select>
+        </div>
+
+        <label class="consent-check">
+          <input type="checkbox" name="consent" required checked />
+          <span>Sınav salon bilgisinin ve Türkiye Geneli sınav sonuç karnemin tarafıma SMS/WhatsApp ile iletilmesini onaylıyorum.</span>
+        </label>
+
+        <button type="submit" class="btn btn--gold btn--full" id="btnSubmitExamForm">
+          Sınav Kaydını Tamamla &amp; Giriş Belgesi Oluştur
         </button>
       </form>
 
       <div class="exam-pass-ticket" id="examPassTicket" hidden>
-        <div class="ticket-ok">✓ SINAV KAYDINIZ OLUŞTURULDU</div>
+        <div class="ticket-ok" id="ticketStatusBadge">✓ SINAV KAYDINIZ OLUŞTURULDU</div>
         <div class="ticket-details">
-          <div><small>Öğrenci:</small><strong id="ticketName">-</strong></div>
-          <div><small>Şube:</small><strong id="ticketBranch">-</strong></div>
-          <div><small>Sınav:</small><strong id="ticketExam">-</strong></div>
-          <div><small>Kayıt Kodu:</small><strong id="ticketCode">PA-2026</strong></div>
+          <div><small>Öğrenci Adı Soyadı:</small><strong id="ticketName">-</strong></div>
+          <div><small>Şube / Sınav Merkezi:</small><strong id="ticketBranch">-</strong></div>
+          <div><small>Seçilen Sınav:</small><strong id="ticketExam">-</strong></div>
+          <div><small>Sınıf &amp; Oturum:</small><strong id="ticketSessionInfo">-</strong></div>
+          <div><small>Okulu:</small><strong id="ticketSchool">-</strong></div>
+          <div><small>Sınav Giriş Kodu:</small><strong id="ticketCode">PA-2026</strong></div>
+        </div>
+        <div class="ticket-actions">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp btn--sm" id="btnTicketWhatsapp">
+            💬 WhatsApp ile Şubeye Onaylat
+          </a>
+          <button type="button" class="btn btn--outline btn--sm" id="btnPrintTicket">
+            🖨️ Giriş Belgesini Yazdır
+          </button>
         </div>
       </div>
     </div>
   </div>
 
+  <script src="ayarlar.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

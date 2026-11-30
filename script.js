@@ -1,5 +1,5 @@
 /* ==========================================================================
-   PINAR ALPER VIP AKADEMİ — KAYAR ŞUBE GEÇİŞ & ETKİLEŞİM MOTORU (v2)
+   PINAR ALPER VIP AKADEMİ — KAYAR ŞUBE GEÇİŞ, SINAV BAŞVURU VE RANDEVU MOTORU
    Sol: Bolu Merkez VIP Şubesi (Siyah & Altın)
    Sağ: Gerede VIP Şubesi (Beyaz & Siyah)
    ========================================================================== */
@@ -11,7 +11,49 @@ document.addEventListener('DOMContentLoaded', () => {
   const slideGerede = document.getElementById('slideGerede');
   const brandHomeLink = document.getElementById('brandHomeLink');
 
+  const ayarlar = window.PINAR_ALPER_AYARLAR || {};
   let activeBranch = 'bolu';
+
+  // Randevu tarih seçicilerine varsayılan olarak yarının tarihini ata
+  const tomorrow = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+  document.querySelectorAll('input[type="date"]').forEach((input) => {
+    input.min = new Date().toISOString().split('T')[0];
+    if (!input.value) input.value = tomorrow;
+  });
+
+  // --------------------------------------------------------------------------
+  // YARDIMCI FONKSİYONLAR: GOOGLE E-TABLOLAR GÖNDERİMİ & WHATSAPP LİNKİ
+  // --------------------------------------------------------------------------
+  async function sendToGoogleSheets(payload) {
+    const url = (ayarlar.googleSheetsWebAppUrl || '').trim();
+    if (!url) return false;
+
+    try {
+      await fetch(url, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      return true;
+    } catch (err) {
+      console.warn('Google E-Tablo gönderim uyarısı:', err);
+      return false;
+    }
+  }
+
+  function getBranchWhatsappNo(branchTextOrKey) {
+    const lower = String(branchTextOrKey || '').toLowerCase();
+    if (lower.includes('gerede')) {
+      return (ayarlar.gerede && ayarlar.gerede.whatsappNo) || '905423741402';
+    }
+    return (ayarlar.bolu && ayarlar.bolu.whatsappNo) || '905423741401';
+  }
+
+  function buildWhatsappUrl(phoneNo, messageText) {
+    const cleanPhone = String(phoneNo).replace(/\D/g, '');
+    return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(messageText)}`;
+  }
 
   // --------------------------------------------------------------------------
   // 1. SOL (BOLU) <-> SAĞ (GEREDE) TEMİZ KAYMA ANİMASYONU İLE ŞUBE GEÇİŞİ
@@ -22,7 +64,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     body.setAttribute('data-active-branch', targetBranch);
 
-    // Üst bardaki monogram ikonunu aktif temaya göre güncelle
     if (headerMonoImg) {
       headerMonoImg.src =
         targetBranch === 'bolu'
@@ -30,7 +71,6 @@ document.addEventListener('DOMContentLoaded', () => {
           : 'assets/monogram-black.svg';
     }
 
-    // Kategori barındaki aktif sekme durumunu güncelle
     document.querySelectorAll('.branch-switcher__btn').forEach((btn) => {
       const isMatch = btn.getAttribute('data-switch-branch') === targetBranch;
       btn.classList.toggle('is-active', isMatch);
@@ -97,7 +137,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // --------------------------------------------------------------------------
-  // 4. TÜRKİYE GENELİ SINAV BAŞVURU MODALI
+  // 4. TÜRKİYE GENELİ SINAV BAŞVURU SİSTEMİ (E-TABLO + WHATSAPP + YAZDIRMA)
   // --------------------------------------------------------------------------
   const examModal = document.getElementById('examModal');
   const closeExamModal = document.getElementById('closeExamModal');
@@ -105,6 +145,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalExamSelect = document.getElementById('modalExamSelect');
   const examRegistrationForm = document.getElementById('examRegistrationForm');
   const examPassTicket = document.getElementById('examPassTicket');
+  const btnTicketWhatsapp = document.getElementById('btnTicketWhatsapp');
+  const btnPrintTicket = document.getElementById('btnPrintTicket');
+  const btnSubmitExamForm = document.getElementById('btnSubmitExamForm');
+  const ticketStatusBadge = document.getElementById('ticketStatusBadge');
 
   document.querySelectorAll('[data-open-exam-modal]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -141,34 +185,161 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   if (examRegistrationForm) {
-    examRegistrationForm.addEventListener('submit', (e) => {
+    examRegistrationForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const data = new FormData(examRegistrationForm);
       const code = 'PA-2026-' + Math.floor(1000 + Math.random() * 9000);
 
-      document.getElementById('ticketName').textContent = String(data.get('studentName') || '-');
-      document.getElementById('ticketBranch').textContent = String(data.get('branch') || '-');
-      document.getElementById('ticketExam').textContent = String(data.get('examName') || '-');
-      document.getElementById('ticketCode').textContent = code;
+      const payload = {
+        formType: 'sinav_basvurusu',
+        ticketCode: code,
+        branch: String(data.get('branch') || '-'),
+        examName: String(data.get('examName') || '-'),
+        studentName: String(data.get('studentName') || '-'),
+        studentPhone: String(data.get('studentPhone') || '-'),
+        studentGrade: String(data.get('studentGrade') || '-'),
+        studentSchool: String(data.get('studentSchool') || '-'),
+        session: String(data.get('session') || '-')
+      };
 
-      if (examPassTicket) examPassTicket.hidden = false;
+      if (btnSubmitExamForm) {
+        btnSubmitExamForm.disabled = true;
+        btnSubmitExamForm.textContent = 'Kaydınız İşleniyor...';
+      }
+
+      const savedToSheets = await sendToGoogleSheets(payload);
+
+      if (btnSubmitExamForm) {
+        btnSubmitExamForm.disabled = false;
+        btnSubmitExamForm.textContent = 'Sınav Kaydını Tamamla & Giriş Belgesi Oluştur';
+      }
+
+      document.getElementById('ticketName').textContent = payload.studentName;
+      document.getElementById('ticketBranch').textContent = payload.branch;
+      document.getElementById('ticketExam').textContent = payload.examName;
+      document.getElementById('ticketSessionInfo').textContent = `${payload.studentGrade} • ${payload.session}`;
+      document.getElementById('ticketSchool').textContent = payload.studentSchool;
+      document.getElementById('ticketCode').textContent = payload.ticketCode;
+
+      if (ticketStatusBadge) {
+        ticketStatusBadge.textContent = savedToSheets
+          ? '✓ BAŞVURUNUZ KAYDEDİLDİ & GİRİŞ BELGENİZ OLUŞTURULDU'
+          : '✓ SINAV GİRİŞ BELGENİZ OLUŞTURULDU';
+      }
+
+      // WhatsApp onay mesajını hazırla
+      const waNo = getBranchWhatsappNo(payload.branch);
+      const waMessage =
+        `Merhaba Pınar Alper VIP (${payload.branch}),\n` +
+        `Web sitenizden Türkiye Geneli Sınav Başvurusu yaptım:\n\n` +
+        `• Kayıt Kodu: ${payload.ticketCode}\n` +
+        `• Öğrenci: ${payload.studentName}\n` +
+        `• Sınıf / Alan: ${payload.studentGrade}\n` +
+        `• Okul: ${payload.studentSchool}\n` +
+        `• Sınav: ${payload.examName}\n` +
+        `• Oturum: ${payload.session}\n` +
+        `• Telefon: ${payload.studentPhone}`;
+
+      const waUrl = buildWhatsappUrl(waNo, waMessage);
+      if (btnTicketWhatsapp) {
+        btnTicketWhatsapp.href = waUrl;
+      }
+
+      if (examPassTicket) {
+        examPassTicket.hidden = false;
+      }
+
+      if (ayarlar.otomatikWhatsappAc) {
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      }
+    });
+  }
+
+  // Sınav Giriş Belgesini Yazdırma
+  if (btnPrintTicket) {
+    btnPrintTicket.addEventListener('click', () => {
+      window.print();
     });
   }
 
   // --------------------------------------------------------------------------
-  // 5. İLETİŞİM & RANDEVU FORMU GÖNDERİMİ
+  // 5. RANDEVU OLUŞTURMA SİSTEMİ (E-TABLO + WHATSAPP ONAY KARTI)
   // --------------------------------------------------------------------------
   document.querySelectorAll('[data-contact-form]').forEach((form) => {
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const branchName = form.getAttribute('data-contact-form');
+      const branchName = form.getAttribute('data-contact-form') || 'Bolu Merkez VIP Şubesi';
+      const branchKey = form.getAttribute('data-branch-key') || 'bolu';
       const statusEl = form.querySelector('.form-status');
-      const nameVal = form.querySelector('input[name="fullName"]')?.value || '';
+      const submitBtn = form.querySelector('button[type="submit"]');
+
+      const data = new FormData(form);
+      const appointmentCode = 'RN-2026-' + Math.floor(1000 + Math.random() * 9000);
+
+      const payload = {
+        formType: 'randevu',
+        appointmentCode,
+        branch: branchName,
+        fullName: String(data.get('fullName') || '-'),
+        phone: String(data.get('phone') || '-'),
+        grade: String(data.get('grade') || '-'),
+        topic: String(data.get('topic') || '-'),
+        preferredDate: String(data.get('preferredDate') || '-'),
+        preferredTime: String(data.get('preferredTime') || '-')
+      };
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Randevunuz Oluşturuluyor...';
+      }
+
+      await sendToGoogleSheets(payload);
+
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = `${branchKey === 'gerede' ? 'Gerede' : 'Bolu'} Şubesi Randevuyu Oluştur`;
+      }
+
+      const waNo = getBranchWhatsappNo(branchKey);
+      const waMessage =
+        `Merhaba Pınar Alper VIP (${branchName}),\n` +
+        `Web sitenizden görüşme randevusu oluşturdum:\n\n` +
+        `• Randevu Kodu: ${payload.appointmentCode}\n` +
+        `• Ad Soyad: ${payload.fullName}\n` +
+        `• Sınıf: ${payload.grade}\n` +
+        `• Konu: ${payload.topic}\n` +
+        `• Tarih / Saat: ${payload.preferredDate} - Saat ${payload.preferredTime}\n` +
+        `• Telefon: ${payload.phone}`;
+
+      const waUrl = buildWhatsappUrl(waNo, waMessage);
 
       if (statusEl) {
-        statusEl.textContent = `✓ Teşekkürler ${nameVal}! ${branchName} eğitim danışmanımız en kısa sürede sizi arayacaktır.`;
+        statusEl.innerHTML = '';
+        const box = document.createElement('div');
+        box.className = 'appointment-confirm-box';
+
+        const title = document.createElement('strong');
+        title.textContent = `✓ Randevunuz Oluşturuldu (${payload.appointmentCode})`;
+
+        const desc = document.createElement('p');
+        desc.textContent = `${payload.fullName} — ${payload.preferredDate} Saat ${payload.preferredTime} için ${branchName} randevu talebiniz alındı.`;
+
+        const waBtn = document.createElement('a');
+        waBtn.href = waUrl;
+        waBtn.target = '_blank';
+        waBtn.rel = 'noopener noreferrer';
+        waBtn.className = 'btn btn--whatsapp btn--sm';
+        waBtn.textContent = '💬 Randevuyu WhatsApp ile Şubeye İlet';
+
+        box.appendChild(title);
+        box.appendChild(desc);
+        box.appendChild(waBtn);
+        statusEl.appendChild(box);
       }
-      form.reset();
+
+      if (ayarlar.otomatikWhatsappAc) {
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      }
     });
   });
 });

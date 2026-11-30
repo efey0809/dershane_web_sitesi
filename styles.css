@@ -1111,6 +1111,63 @@ body[data-active-branch="gerede"] .slider-track {
   color: #BDB5A3;
 }
 
+.consent-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: #C5BFA8;
+  cursor: pointer;
+}
+
+.consent-check input {
+  margin-top: 2px;
+  accent-color: var(--gold-mid);
+}
+
+.ticket-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  margin-top: 0.9rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(207, 179, 126, 0.22);
+}
+
+.btn--whatsapp {
+  background: #1FA855;
+  color: #FFFFFF;
+  text-decoration: none;
+}
+
+.btn--whatsapp:hover {
+  background: #1B924A;
+  transform: translateY(-1px);
+}
+
+.appointment-confirm-box {
+  margin-top: 0.4rem;
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  border: 1px dashed var(--border-hover);
+  background: var(--card-alt);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.appointment-confirm-box strong {
+  font-size: 0.82rem;
+  color: var(--text-main);
+}
+
+.appointment-confirm-box p {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
 /* ==========================================================================
    8. DUYARLI (RESPONSIVE) GÖRÜNÜM
    ========================================================================== */
