@@ -21,7 +21,7 @@
       klasördeki `ayarlar.js` dosyasının içindeki `googleSheetsWebAppUrl` kısmına yapıştırın!
    ========================================================================== */
 
-const BILDIRIM_EPOSTASI = ""; // Örn: "pinaralpervip@gmail.com" (Boş bırakırsanız sadece tabloya yazar)
+const BILDIRIM_EPOSTASI = "efey2403@gmail.com"; // Bildirimlerin gideceği Gmail adresi
 
 function doPost(e) {
   try {

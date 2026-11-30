@@ -25,29 +25,60 @@ document.addEventListener('DOMContentLoaded', () => {
   // YARDIMCI FONKSİYONLAR: GOOGLE E-TABLOLAR GÖNDERİMİ & WHATSAPP LİNKİ
   // --------------------------------------------------------------------------
   async function sendToGoogleSheets(payload) {
-    const url = (ayarlar.googleSheetsWebAppUrl || '').trim();
-    if (!url) return false;
+    let sentAny = false;
 
-    try {
-      await fetch(url, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      });
-      return true;
-    } catch (err) {
-      console.warn('Google E-Tablo gönderim uyarısı:', err);
-      return false;
+    // 1. Google E-Tablolar (Google Sheets Web App URL tanımlıysa)
+    const url = (ayarlar.googleSheetsWebAppUrl || '').trim();
+    if (url) {
+      try {
+        await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        sentAny = true;
+      } catch (err) {
+        console.warn('Google E-Tablo gönderim uyarısı:', err);
+      }
     }
+
+    // 2. Doğrudan E-Posta Bildirimi (efey2403@gmail.com)
+    const targetEmail = (ayarlar.bildirimEpostasi || '').trim();
+    if (targetEmail && window.location.protocol.startsWith('http')) {
+      try {
+        const subject =
+          payload.formType === 'sinav_basvurusu'
+            ? `Yeni TG Sınav Başvurusu: ${payload.studentName} (${payload.branch})`
+            : `Yeni Dershane Randevusu: ${payload.fullName} (${payload.branch})`;
+
+        await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json'
+          },
+          body: JSON.stringify({
+            _subject: subject,
+            _template: 'table',
+            ...payload
+          })
+        });
+        sentAny = true;
+      } catch (err) {
+        console.warn('E-posta bildirim uyarısı:', err);
+      }
+    }
+
+    return sentAny;
   }
 
   function getBranchWhatsappNo(branchTextOrKey) {
     const lower = String(branchTextOrKey || '').toLowerCase();
     if (lower.includes('gerede')) {
-      return (ayarlar.gerede && ayarlar.gerede.whatsappNo) || '905423741402';
+      return (ayarlar.gerede && ayarlar.gerede.whatsappNo) || '905438260809';
     }
-    return (ayarlar.bolu && ayarlar.bolu.whatsappNo) || '905423741401';
+    return (ayarlar.bolu && ayarlar.bolu.whatsappNo) || '905438260809';
   }
 
   function buildWhatsappUrl(phoneNo, messageText) {
@@ -202,31 +233,6 @@ document.addEventListener('DOMContentLoaded', () => {
         session: String(data.get('session') || '-')
       };
 
-      if (btnSubmitExamForm) {
-        btnSubmitExamForm.disabled = true;
-        btnSubmitExamForm.textContent = 'Kaydınız İşleniyor...';
-      }
-
-      const savedToSheets = await sendToGoogleSheets(payload);
-
-      if (btnSubmitExamForm) {
-        btnSubmitExamForm.disabled = false;
-        btnSubmitExamForm.textContent = 'Sınav Kaydını Tamamla & Giriş Belgesi Oluştur';
-      }
-
-      document.getElementById('ticketName').textContent = payload.studentName;
-      document.getElementById('ticketBranch').textContent = payload.branch;
-      document.getElementById('ticketExam').textContent = payload.examName;
-      document.getElementById('ticketSessionInfo').textContent = `${payload.studentGrade} • ${payload.session}`;
-      document.getElementById('ticketSchool').textContent = payload.studentSchool;
-      document.getElementById('ticketCode').textContent = payload.ticketCode;
-
-      if (ticketStatusBadge) {
-        ticketStatusBadge.textContent = savedToSheets
-          ? '✓ BAŞVURUNUZ KAYDEDİLDİ & GİRİŞ BELGENİZ OLUŞTURULDU'
-          : '✓ SINAV GİRİŞ BELGENİZ OLUŞTURULDU';
-      }
-
       // WhatsApp onay mesajını hazırla
       const waNo = getBranchWhatsappNo(payload.branch);
       const waMessage =
@@ -245,12 +251,39 @@ document.addEventListener('DOMContentLoaded', () => {
         btnTicketWhatsapp.href = waUrl;
       }
 
+      document.getElementById('ticketName').textContent = payload.studentName;
+      document.getElementById('ticketBranch').textContent = payload.branch;
+      document.getElementById('ticketExam').textContent = payload.examName;
+      document.getElementById('ticketSessionInfo').textContent = `${payload.studentGrade} • ${payload.session}`;
+      document.getElementById('ticketSchool').textContent = payload.studentSchool;
+      document.getElementById('ticketCode').textContent = payload.ticketCode;
+
       if (examPassTicket) {
         examPassTicket.hidden = false;
       }
 
+      // Tarayıcı açılır pencere (popup) engelleyicisine takılmaması için
+      // kullanıcı tıklaması anında doğrudan WhatsApp penceresini aç
       if (ayarlar.otomatikWhatsappAc) {
         window.open(waUrl, '_blank', 'noopener,noreferrer');
+      }
+
+      if (btnSubmitExamForm) {
+        btnSubmitExamForm.disabled = true;
+        btnSubmitExamForm.textContent = 'Kaydınız İşleniyor...';
+      }
+
+      const savedToSheets = await sendToGoogleSheets(payload);
+
+      if (btnSubmitExamForm) {
+        btnSubmitExamForm.disabled = false;
+        btnSubmitExamForm.textContent = 'Sınav Kaydını Tamamla & Giriş Belgesi Oluştur';
+      }
+
+      if (ticketStatusBadge) {
+        ticketStatusBadge.textContent = savedToSheets
+          ? '✓ BAŞVURUNUZ KAYDEDİLDİ & WHATSAPP ONAYINA YÖNLENDİRİLDİ'
+          : '✓ SINAV GİRİŞ BELGENİZ OLUŞTURULDU & WHATSAPP AÇILDI';
       }
     });
   }
@@ -288,6 +321,23 @@ document.addEventListener('DOMContentLoaded', () => {
         preferredTime: String(data.get('preferredTime') || '-')
       };
 
+      const waNo = getBranchWhatsappNo(branchKey);
+      const waMessage =
+        `Merhaba Pınar Alper VIP (${branchName}),\n` +
+        `Web sitenizden görüşme randevusu oluşturdum:\n\n` +
+        `• Randevu Kodu: ${payload.appointmentCode}\n` +
+        `• Ad Soyad: ${payload.fullName}\n` +
+        `• Sınıf: ${payload.grade}\n` +
+        `• Tarih / Saat: ${payload.preferredDate} - Saat ${payload.preferredTime}\n` +
+        `• Telefon: ${payload.phone}`;
+
+      const waUrl = buildWhatsappUrl(waNo, waMessage);
+
+      // Tıklama anında doğrudan WhatsApp onay ekranını aç
+      if (ayarlar.otomatikWhatsappAc) {
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      }
+
       if (submitBtn) {
         submitBtn.disabled = true;
         submitBtn.textContent = 'Randevunuz Oluşturuluyor...';
@@ -297,21 +347,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (submitBtn) {
         submitBtn.disabled = false;
-        submitBtn.textContent = `${branchKey === 'gerede' ? 'Gerede' : 'Bolu'} Şubesi Randevuyu Oluştur`;
+        submitBtn.textContent = '💬 Randevuyu Oluştur & WhatsApp Onayı Al';
       }
-
-      const waNo = getBranchWhatsappNo(branchKey);
-      const waMessage =
-        `Merhaba Pınar Alper VIP (${branchName}),\n` +
-        `Web sitenizden görüşme randevusu oluşturdum:\n\n` +
-        `• Randevu Kodu: ${payload.appointmentCode}\n` +
-        `• Ad Soyad: ${payload.fullName}\n` +
-        `• Sınıf: ${payload.grade}\n` +
-        `• Konu: ${payload.topic}\n` +
-        `• Tarih / Saat: ${payload.preferredDate} - Saat ${payload.preferredTime}\n` +
-        `• Telefon: ${payload.phone}`;
-
-      const waUrl = buildWhatsappUrl(waNo, waMessage);
 
       if (statusEl) {
         statusEl.innerHTML = '';
@@ -322,23 +359,19 @@ document.addEventListener('DOMContentLoaded', () => {
         title.textContent = `✓ Randevunuz Oluşturuldu (${payload.appointmentCode})`;
 
         const desc = document.createElement('p');
-        desc.textContent = `${payload.fullName} — ${payload.preferredDate} Saat ${payload.preferredTime} için ${branchName} randevu talebiniz alındı.`;
+        desc.textContent = `${payload.fullName} — ${payload.preferredDate} Saat ${payload.preferredTime} için ${branchName} randevu talebiniz alındı ve WhatsApp onay ekranı açıldı.`;
 
         const waBtn = document.createElement('a');
         waBtn.href = waUrl;
         waBtn.target = '_blank';
         waBtn.rel = 'noopener noreferrer';
         waBtn.className = 'btn btn--whatsapp btn--sm';
-        waBtn.textContent = '💬 Randevuyu WhatsApp ile Şubeye İlet';
+        waBtn.textContent = '💬 WhatsApp Penceresini Tekrar Aç';
 
         box.appendChild(title);
         box.appendChild(desc);
         box.appendChild(waBtn);
         statusEl.appendChild(box);
-      }
-
-      if (ayarlar.otomatikWhatsappAc) {
-        window.open(waUrl, '_blank', 'noopener,noreferrer');
       }
     });
   });
