@@ -15,8 +15,9 @@ window.PINAR_ALPER_AYARLAR = {
   googleSheetsWebAppUrl: "",
 
   // 3. OTOMATİK WHATSAPP YÖNLENDİRMESİ
-  // true olursa: Başvuru veya randevu kaydedildiği anda doğrudan WhatsApp onay penceresini açar.
-  otomatikWhatsappAc: true,
+  // false olursa: Kullanıcı sitede formu doldurduğunda kullanıcıya WhatsApp penceresi açılmaz;
+  // kayıt arka planda sessizce E-Tablo'ya düşer ve E-Tablo içindeki script SİZE WhatsApp bildirimi atar.
+  otomatikWhatsappAc: false,
 
   // 4. BOLU MERKEZ ŞUBESİ BİLGİLERİ
   bolu: {

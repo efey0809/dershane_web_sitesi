@@ -1,27 +1,51 @@
 /* ==========================================================================
-   PINAR ALPER VIP AKADEMİ — GOOGLE E-TABLOLAR (GOOGLE SHEETS) OTOMASYON KODU
+   PINAR ALPER VIP AKADEMİ — GOOGLE E-TABLOLAR + OTOMATİK WHATSAPP BİLDİRİM KODU
    ==========================================================================
    BU KOD NE İŞE YARAR?
-   Web sitenizden yapılan tüm "Türkiye Geneli Sınav Başvurularını" ve
-   "Tanışma / Kayıt Randevularını" otomatik olarak Google E-Tablonuza iki ayrı
-   sayfa (sekme) halinde kaydeder ve annenizin e-posta adresine anlık bildirim gönderir.
-
-   NASIL KURULUR? (Sadece 1 Kez Yapılır - 2 Dakika):
-   1. Google hesabınızla https://sheets.new adresine girip yeni bir E-Tablo açın.
-   2. Tablonun adına "Pınar Alper VIP - Sınav ve Randevu Kayıtları" yazın.
-   3. Üst menüden "Uzantılar (Extensions)" -> "Apps Script" seçeneğine tıklayın.
-   4. Açılan ekrandaki mevcut kısa kodu silip, BU DOSYADAKİ TÜM KODU yapıştırın.
-   5. Aşağıdaki BILDIRIM_EPOSTASI kısmına annenizin (veya sizin) Gmail adresinizi yazın.
-   6. Sağ üstteki mavi "Dağıt (Deploy)" -> "Yeni dağıtım (New deployment)" butonuna basın.
-   7. Sol üstteki çark ikonundan "Web uygulaması (Web app)" seçin:
-      - Şunun olarak çalıştır (Execute as): "Ben (Me)"
-      - Erişimi olanlar (Who has access): "Herkes (Anyone)"  <-- ÇOK ÖNEMLİ!
-   8. "Dağıt (Deploy)" butonuna basın, izin verin ve çıkan "Web uygulaması URL'si"
-      (https://script.google.com/macros/s/.../exec) linkini kopyalayıp
-      klasördeki `ayarlar.js` dosyasının içindeki `googleSheetsWebAppUrl` kısmına yapıştırın!
+   1. Web sitesinden bir öğrenci/veli "Randevu" veya "Sınav Başvurusu" yaptığında
+      kullanıcıyı WhatsApp'a yönlendirmeden arka planda sessizce bu E-Tablo'ya kaydeder.
+   2. Tabloya yeni satır eklendiği saniyede, bu script arka planda çalışarak
+      SİZİN / ANNENİZİN WhatsApp numarasına (0543 826 08 09) tüm detaylarla
+      otomatik WhatsApp bildirimi ve E-Posta bildirimi gönderir!
    ========================================================================== */
 
-const BILDIRIM_EPOSTASI = "efey2403@gmail.com"; // Bildirimlerin gideceği Gmail adresi
+// 1. E-POSTA BİLDİRİM ADRESİ
+const BILDIRIM_EPOSTASI = "efey2403@gmail.com";
+
+// 2. WHATSAPP BİLDİRİM AYARLARI (CallMeBot Ücretsiz Kişisel Bildirim Servisi)
+// Kendi telefonunuzdan (0543 826 08 09) WhatsApp üzerinden +34 644 71 81 99 numarasına
+// "I allow callmebot to send me messages" mesajını gönderdiğinizde size gelen
+// 6-7 haneli API Key kodunu aşağıya yazın:
+const WHATSAPP_NUMARASI = "905438260809";
+const CALLMEBOT_API_KEY = ""; // Örn: "1234567" (Kodu aldığınızda buraya yazın)
+
+// İsterseniz annenizin numarasını da ikinci alıcı olarak ekleyebilirsiniz:
+const ANNE_WHATSAPP_NUMARASI = ""; // Örn: "905XXXXXXXXX"
+const ANNE_CALLMEBOT_API_KEY = "";
+
+function whatsappBildirimiGonder(mesajMetni) {
+  const alicilar = [
+    { tel: WHATSAPP_NUMARASI, key: CALLMEBOT_API_KEY },
+    { tel: ANNE_WHATSAPP_NUMARASI, key: ANNE_CALLMEBOT_API_KEY }
+  ];
+
+  alicilar.forEach(function (alici) {
+    if (alici.tel && alici.key) {
+      try {
+        const url =
+          "https://api.callmebot.com/whatsapp.php?phone=" +
+          encodeURIComponent(alici.tel) +
+          "&text=" +
+          encodeURIComponent(mesajMetni) +
+          "&apikey=" +
+          encodeURIComponent(alici.key);
+        UrlFetchApp.fetch(url, { muteHttpExceptions: true });
+      } catch (err) {
+        Logger.log("WhatsApp bildirim hatası: " + err);
+      }
+    }
+  });
+}
 
 function doPost(e) {
   try {
@@ -62,25 +86,31 @@ function doPost(e) {
         "Yeni Başvuru"
       ]);
 
+      const ozetMesaj =
+        "📝 *YENİ TG SINAV BAŞVURUSU*\n" +
+        "------------------------\n" +
+        "• *Şube:* " + (data.branch || "-") + "\n" +
+        "• *Öğrenci:* " + (data.studentName || "-") + "\n" +
+        "• *Telefon:* " + (data.studentPhone || "-") + "\n" +
+        "• *Sınıf/Alan:* " + (data.studentGrade || "-") + "\n" +
+        "• *Okul:* " + (data.studentSchool || "-") + "\n" +
+        "• *Sınav:* " + (data.examName || "-") + "\n" +
+        "• *Oturum:* " + (data.session || "-") + "\n" +
+        "• *Kayıt Kodu:* " + (data.ticketCode || "-");
+
+      // 1. WhatsApp'tan Sana / Annene Bildirim Düşür
+      whatsappBildirimiGonder(ozetMesaj);
+
+      // 2. E-Posta Bildirimi Gönder
       if (BILDIRIM_EPOSTASI) {
         MailApp.sendEmail({
           to: BILDIRIM_EPOSTASI,
           subject: "📝 Yeni TG Sınav Başvurusu: " + (data.studentName || "") + " (" + (data.branch || "") + ")",
-          body:
-            "Pınar Alper VIP Web Sitesinden Yeni Sınav Başvurusu Geldi!\n\n" +
-            "Kayıt Kodu: " + (data.ticketCode || "-") + "\n" +
-            "Şube: " + (data.branch || "-") + "\n" +
-            "Sınav: " + (data.examName || "-") + "\n" +
-            "Öğrenci Adı Soyadı: " + (data.studentName || "-") + "\n" +
-            "Telefon: " + (data.studentPhone || "-") + "\n" +
-            "Sınıf / Alan: " + (data.studentGrade || "-") + "\n" +
-            "Okulu: " + (data.studentSchool || "-") + "\n" +
-            "Oturum: " + (data.session || "-") + "\n" +
-            "Tarih: " + tarihSaat
+          body: ozetMesaj.replace(/\*/g, "") + "\n• Tarih: " + tarihSaat
         });
       }
     } else {
-      // Randevu ve İletişim Formu
+      // Randevu Formu
       let sheet = ss.getSheetByName("Randevular");
       if (!sheet) {
         sheet = ss.insertSheet("Randevular");
@@ -90,13 +120,12 @@ function doPost(e) {
           "Şube",
           "Veli / Öğrenci Adı Soyadı",
           "Telefon Numarası",
-          "Sınıf / Kademe",
-          "Randevu Konusu",
-          "Tercih Edilen Gün",
-          "Tercih Edilen Saat",
-          "Not / Durum"
+          "Sınıf Düzeyi",
+          "Randevu Günü",
+          "Randevu Saati",
+          "Durum"
         ]);
-        sheet.getRange("A1:J1").setFontWeight("bold");
+        sheet.getRange("A1:I1").setFontWeight("bold");
       }
 
       sheet.appendRow([
@@ -106,27 +135,31 @@ function doPost(e) {
         data.fullName || "-",
         data.phone || "-",
         data.grade || "-",
-        data.topic || "-",
         data.preferredDate || "-",
         data.preferredTime || "-",
-        "Randevu Bekliyor"
+        "Randevu Onaylandı"
       ]);
 
+      const randevuMesaji =
+        "📅 *YENİ DERSHANE RANDEVUSU*\n" +
+        "------------------------\n" +
+        "• *Şube:* " + (data.branch || "-") + "\n" +
+        "• *Ad Soyad:* " + (data.fullName || "-") + "\n" +
+        "• *Telefon:* " + (data.phone || "-") + "\n" +
+        "• *Sınıf:* " + (data.grade || "-") + "\n" +
+        "• *Randevu Günü:* " + (data.preferredDate || "-") + "\n" +
+        "• *Randevu Saati:* " + (data.preferredTime || "-") + "\n" +
+        "• *Randevu Kodu:* " + (data.appointmentCode || "-");
+
+      // 1. WhatsApp'tan Sana / Annene Bildirim Düşür
+      whatsappBildirimiGonder(randevuMesaji);
+
+      // 2. E-Posta Bildirimi Gönder
       if (BILDIRIM_EPOSTASI) {
         MailApp.sendEmail({
           to: BILDIRIM_EPOSTASI,
           subject: "📅 Yeni Dershane Randevusu: " + (data.fullName || "") + " (" + (data.branch || "") + ")",
-          body:
-            "Pınar Alper VIP Web Sitesinden Yeni Randevu Talebi Geldi!\n\n" +
-            "Randevu Kodu: " + (data.appointmentCode || "-") + "\n" +
-            "Şube: " + (data.branch || "-") + "\n" +
-            "Ad Soyad: " + (data.fullName || "-") + "\n" +
-            "Telefon: " + (data.phone || "-") + "\n" +
-            "Sınıf: " + (data.grade || "-") + "\n" +
-            "Konu: " + (data.topic || "-") + "\n" +
-            "Randevu Günü: " + (data.preferredDate || "-") + "\n" +
-            "Randevu Saati: " + (data.preferredTime || "-") + "\n" +
-            "Kayıt Zamanı: " + tarihSaat
+          body: randevuMesaji.replace(/\*/g, "") + "\n• Kayıt Zamanı: " + tarihSaat
         });
       }
     }

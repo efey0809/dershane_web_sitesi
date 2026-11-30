@@ -347,7 +347,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (submitBtn) {
         submitBtn.disabled = false;
-        submitBtn.textContent = '💬 Randevuyu Oluştur & WhatsApp Onayı Al';
+        submitBtn.textContent = 'Randevuyu Onayla & Oluştur';
       }
 
       if (statusEl) {
@@ -356,21 +356,13 @@ document.addEventListener('DOMContentLoaded', () => {
         box.className = 'appointment-confirm-box';
 
         const title = document.createElement('strong');
-        title.textContent = `✓ Randevunuz Oluşturuldu (${payload.appointmentCode})`;
+        title.textContent = `✓ Randevunuz Onaylandı (${payload.appointmentCode})`;
 
         const desc = document.createElement('p');
-        desc.textContent = `${payload.fullName} — ${payload.preferredDate} Saat ${payload.preferredTime} için ${branchName} randevu talebiniz alındı ve WhatsApp onay ekranı açıldı.`;
-
-        const waBtn = document.createElement('a');
-        waBtn.href = waUrl;
-        waBtn.target = '_blank';
-        waBtn.rel = 'noopener noreferrer';
-        waBtn.className = 'btn btn--whatsapp btn--sm';
-        waBtn.textContent = '💬 WhatsApp Penceresini Tekrar Aç';
+        desc.textContent = `${payload.fullName} — ${payload.preferredDate} Saat ${payload.preferredTime} için ${branchName} randevunuz sisteme kaydedilmiştir.`;
 
         box.appendChild(title);
         box.appendChild(desc);
-        box.appendChild(waBtn);
         statusEl.appendChild(box);
       }
     });
