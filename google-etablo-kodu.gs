@@ -12,39 +12,53 @@
 // 1. E-POSTA BİLDİRİM ADRESİ
 const BILDIRIM_EPOSTASI = "efey2403@gmail.com";
 
-// 2. WHATSAPP BİLDİRİM AYARLARI (CallMeBot Ücretsiz Kişisel Bildirim Servisi)
-// Kendi telefonunuzdan (0543 826 08 09) WhatsApp üzerinden +34 644 71 81 99 numarasına
-// "I allow callmebot to send me messages" mesajını gönderdiğinizde size gelen
-// 6-7 haneli API Key kodunu aşağıya yazın:
-const WHATSAPP_NUMARASI = "905438260809";
-const CALLMEBOT_API_KEY = ""; // Örn: "1234567" (Kodu aldığınızda buraya yazın)
+// 2. RESMİ META (FACEBOOK) WHATSAPP CLOUD API AYARLARI (Önerilen Resmi Yöntem)
+// developers.facebook.com -> Uygulamanız -> WhatsApp -> API Kurulumu ekranından alacağınız bilgiler:
+const META_PHONE_NUMBER_ID = ""; // Örn: "10592837465..." (Gönderici Test Numarası ID'si)
+const META_ACCESS_TOKEN = "";    // Örn: "EAAGm0PX4ZCps..." (Kalıcı Erişim Anahtarı / Token)
+const ALICI_TELEFON_NO = "905438260809"; // Bildirimin gideceği numara (Başında + olmadan 905...)
 
-// İsterseniz annenizin numarasını da ikinci alıcı olarak ekleyebilirsiniz:
-const ANNE_WHATSAPP_NUMARASI = ""; // Örn: "905XXXXXXXXX"
-const ANNE_CALLMEBOT_API_KEY = "";
+// (Alternatif: CallMeBot kullanırsanız)
+const CALLMEBOT_API_KEY = "";
 
 function whatsappBildirimiGonder(mesajMetni) {
-  const alicilar = [
-    { tel: WHATSAPP_NUMARASI, key: CALLMEBOT_API_KEY },
-    { tel: ANNE_WHATSAPP_NUMARASI, key: ANNE_CALLMEBOT_API_KEY }
-  ];
-
-  alicilar.forEach(function (alici) {
-    if (alici.tel && alici.key) {
-      try {
-        const url =
-          "https://api.callmebot.com/whatsapp.php?phone=" +
-          encodeURIComponent(alici.tel) +
-          "&text=" +
-          encodeURIComponent(mesajMetni) +
-          "&apikey=" +
-          encodeURIComponent(alici.key);
-        UrlFetchApp.fetch(url, { muteHttpExceptions: true });
-      } catch (err) {
-        Logger.log("WhatsApp bildirim hatası: " + err);
-      }
+  // A) RESMİ META WHATSAPP CLOUD API İLE GÖNDERİM
+  if (META_PHONE_NUMBER_ID && META_ACCESS_TOKEN && ALICI_TELEFON_NO) {
+    try {
+      const metaUrl = "https://graph.facebook.com/v21.0/" + META_PHONE_NUMBER_ID + "/messages";
+      const payload = {
+        messaging_product: "whatsapp",
+        to: ALICI_TELEFON_NO,
+        type: "text",
+        text: { body: mesajMetni }
+      };
+      UrlFetchApp.fetch(metaUrl, {
+        method: "post",
+        contentType: "application/json",
+        headers: { Authorization: "Bearer " + META_ACCESS_TOKEN },
+        payload: JSON.stringify(payload),
+        muteHttpExceptions: true
+      });
+    } catch (err) {
+      Logger.log("Meta WhatsApp API hatası: " + err);
     }
-  });
+  }
+
+  // B) CALLMEBOT İLE GÖNDERİM (Eğer doldurulmuşsa)
+  if (ALICI_TELEFON_NO && CALLMEBOT_API_KEY) {
+    try {
+      const url =
+        "https://api.callmebot.com/whatsapp.php?phone=" +
+        encodeURIComponent(ALICI_TELEFON_NO) +
+        "&text=" +
+        encodeURIComponent(mesajMetni) +
+        "&apikey=" +
+        encodeURIComponent(CALLMEBOT_API_KEY);
+      UrlFetchApp.fetch(url, { muteHttpExceptions: true });
+    } catch (err) {
+      Logger.log("CallMeBot hatası: " + err);
+    }
+  }
 }
 
 function doPost(e) {
