@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pınar Alper VIP Akademi | Bolu &amp; Gerede Ortaokul (LGS) ve Lise (YKS) VIP Dershane</title>
+  <meta name="description" content="Pınar Alper VIP Akademi Bolu Merkez ve Gerede şubeleri. Ortaokul LGS ve Lise YKS (TYT-AYT) VIP hazırlık, birebir akademik koçluk ve Türkiye Geneli deneme sınavları merkezi." />
+  <link rel="icon" type="image/svg+xml" href="assets/monogram-gold.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ÜST KURUMSAL KONTROL VE KAYDIRILABİLİR KATEGORİ BARI -->
+  <header class="global-header" id="topHeader">
+    <div class="header-top-row">
+      <!-- Sol Şube Hızlı Seçim (Bolu - Siyah & Altın) -->
+      <button type="button" class="branch-pill branch-pill--bolu" id="btnFocusBolu" title="Sol Taraf: Bolu Şubesini Genişlet">
+        <span class="branch-pill__dot"></span>
+        <span class="branch-pill__text">
+          <strong>BOLU MERKEZ</strong>
+          <small>Sol • Siyah &amp; Altın Tema</small>
+        </span>
+      </button>
+
+      <!-- Merkez Marka & Kaydırılabilir Şube Oran Kontrolü -->
+      <div class="header-center-control">
+        <div class="brand-lockup">
+          <img src="assets/monogram-gold.svg" alt="PA Monogram" class="brand-lockup__mono" />
+          <div class="brand-lockup__titles">
+            <span class="brand-lockup__name">PINAR ALPER <em class="vip-tag">VIP</em></span>
+            <span class="brand-lockup__sub">AKADEMİ • ORTAOKUL &amp; LİSE EĞİTİM KURUMLARI</span>
+          </div>
+        </div>
+
+        <div class="split-slider-control" aria-label="Bolu ve Gerede Şubeleri Ekran Oranı Kaydırıcısı">
+          <span class="split-slider-control__label split-slider-control__label--bolu">◄ SOL: BOLU</span>
+          <div class="split-range-wrap">
+            <input
+              type="range"
+              id="branchSplitRange"
+              min="0"
+              max="100"
+              value="50"
+              step="1"
+              aria-label="Sol Bolu ve Sağ Gerede Şubesi Ekran Kaydırma Oranı"
+            />
+          </div>
+          <span class="split-slider-control__label split-slider-control__label--gerede">SAĞ: GEREDE ►</span>
+          <button type="button" class="btn-reset-split active" id="btnResetSplit" title="İki Şubeyi 50/50 Yan Yana Göster">
+            50 / 50 Yan Yana
+          </button>
+        </div>
+      </div>
+
+      <!-- Sağ Şube Hızlı Seçim (Gerede - Beyaz & Siyah) -->
+      <button type="button" class="branch-pill branch-pill--gerede" id="btnFocusGerede" title="Sağ Taraf: Gerede Şubesini Genişlet">
+        <span class="branch-pill__text">
+          <strong>GEREDE ŞUBESİ</strong>
+          <small>Sağ • Beyaz &amp; Siyah Tema</small>
+        </span>
+        <span class="branch-pill__dot"></span>
+      </button>
+    </div>
+
+    <!-- KAYDIRILABİLİR KATEGORİ ŞERİDİ (Sürüklenebilir & Her İki Şubeyi Yönetir) -->
+    <div class="category-bar-wrapper">
+      <button type="button" class="cat-scroll-arrow" id="catScrollLeft" aria-label="Kategorileri Sola Kaydır">‹</button>
+      <nav class="category-track" id="categoryTrack" aria-label="Kaydırılabilir Site Kategorileri">
+        <button type="button" class="cat-chip active" data-category="all" data-target="sec-hero">
+          <span class="cat-chip__icon">✦</span>
+          <span>Tüm Kategoriler (Tam Görünüm)</span>
+        </button>
+        <button type="button" class="cat-chip" data-category="tanitim" data-target="sec-tanitim">
+          <span class="cat-chip__icon">🏛️</span>
+          <span>Dershane Tanıtımı &amp; VIP Sistem</span>
+        </button>
+        <button type="button" class="cat-chip" data-category="programlar" data-target="sec-programlar">
+          <span class="cat-chip__icon">🎓</span>
+          <span>Ortaokul (LGS) &amp; Lise (YKS) Eğitim</span>
+        </button>
+        <button type="button" class="cat-chip" data-category="sinavlar" data-target="sec-sinavlar">
+          <span class="cat-chip__icon">📝</span>
+          <span>Türkiye Geneli Sınavlar</span>
+          <span class="cat-chip__badge">Kayıt Açık</span>
+        </button>
+        <button type="button" class="cat-chip" data-category="harita" data-target="sec-harita">
+          <span class="cat-chip__icon">📍</span>
+          <span>Haritada Konum &amp; Ulaşım</span>
+        </button>
+        <button type="button" class="cat-chip" data-category="iletisim" data-target="sec-iletisim">
+          <span class="cat-chip__icon">📞</span>
+          <span>İletişim &amp; VIP Ön Kayıt</span>
+        </button>
+      </nav>
+      <button type="button" class="cat-scroll-arrow" id="catScrollRight" aria-label="Kategorileri Sağa Kaydır">›</button>
+
+      <div class="header-actions-right">
+        <label class="sync-toggle" title="İki şubeyi aynı anda senkronize kaydır">
+          <input type="checkbox" id="syncScrollToggle" checked />
+          <span class="sync-toggle__track"></span>
+          <span class="sync-toggle__label">Senkron Kaydırma</span>
+        </label>
+        <button type="button" class="btn-quick-exam" id="btnOpenGlobalExamModal">
+          <span>TG Sınav Başvurusu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ANA ÇİFT ŞUBELİ KAYDIRILABİLİR SAHNE (SOL: BOLU SİYAH-ALTIN | SAĞ: GEREDE BEYAZ-SİYAH) -->
+  <main class="dual-stage" id="dualStage" data-view-mode="split">
+
+    <!-- =========================================================================
+         SOL TARAF: BOLU MERKEZ VIP ŞUBESİ (LOGO PDF ALT TEMA: SİYAH & ALTIN/SARI)
+         ========================================================================= -->
+    <section class="branch-pane branch-pane--bolu" id="boluPane" aria-label="Bolu Merkez VIP Şubesi">
+      <!-- Daraltıldığında Görünecek Dikey Hızlı Açma Kulakçığı -->
+      <button type="button" class="collapsed-dock collapsed-dock--bolu" id="dockOpenBolu" aria-label="Bolu Şubesini Aç">
+        <img src="assets/monogram-gold.svg" alt="Bolu Monogram" class="collapsed-dock__logo" />
+        <span class="collapsed-dock__title">BOLU MERKEZ VIP ŞUBESİ — AÇMAK İÇİN TIKLAYIN ❯</span>
+      </button>
+
+      <div class="branch-content">
+        <!-- Şube Üst Durum Çubuğu -->
+        <div class="branch-topbar">
+          <div class="branch-topbar__left">
+            <span class="status-pulse status-pulse--gold"></span>
+            <span class="branch-code">ŞUBE 01 • BOLU MERKEZ KAMPÜSÜ</span>
+          </div>
+          <div class="branch-topbar__right">
+            <span class="level-tag">ORTAOKUL (5-8 / LGS)</span>
+            <span class="level-tag">LİSE (9-12 / YKS &amp; MEZUN)</span>
+            <button type="button" class="btn-pane-expand" data-expand="bolu" title="Bolu Şubesini Tam Ekran İncele">
+              Tam Genişlik ⤢
+            </button>
+          </div>
+        </div>
+
+        <!-- 1. HERO & KURUMSAL KİMLİK (BOLU) -->
+        <article class="branch-section section-hero" data-section="sec-hero" data-cat-group="tanitim">
+          <div class="hero-card">
+            <div class="hero-logo-frame hero-logo-frame--bolu">
+              <img src="assets/logo-bolu-gold.svg" alt="Pınar Alper Akademi Bolu Siyah Altın Logo" class="branch-main-logo" />
+            </div>
+
+            <div class="hero-copy">
+              <div class="eyebrow-badge">
+                <span>✦ BOLU MERKEZ VIP DERSHANE &amp; AKADEMİ</span>
+              </div>
+              <h1 class="hero-title">
+                Bolu’da <span class="text-accent">VIP Disiplin</span>, Birebir İlgi ve Türkiye Geneli Başarı
+              </h1>
+              <p class="hero-lead">
+                <strong>Pınar Alper VIP Akademi Bolu Merkez Şubesi</strong> olarak; ortaokul (5, 6, 7, 8. sınıf LGS) ve lise (9, 10, 11, 12. sınıf &amp; mezun YKS / TYT-AYT) düzeyinde maksimum 8 kişilik VIP sınıflar, birebir soru çözüm ofisleri ve sessiz kütüphane kabinleriyle öğrencilerimizi hedefledikleri nitelikli lise ve üniversitelere hazırlıyoruz.
+              </p>
+
+              <div class="hero-cta-row">
+                <a href="#bolu-sinavlar" class="btn-primary" data-scroll-within="boluPane" data-target-sec="sec-sinavlar">
+                  Türkiye Geneli Sınav Takvimi
+                </a>
+                <a href="#bolu-iletisim" class="btn-secondary" data-scroll-within="boluPane" data-target-sec="sec-iletisim">
+                  Ücretsiz Tanışma &amp; Seviye Tespit
+                </a>
+                <a href="#bolu-harita" class="btn-ghost" data-scroll-within="boluPane" data-target-sec="sec-harita">
+                  📍 Haritada Gör
+                </a>
+              </div>
+            </div>
+
+            <!-- İstatistik Şeridi -->
+            <div class="stats-grid">
+              <div class="stat-box">
+                <span class="stat-box__num">Max 8</span>
+                <span class="stat-box__label">Kişilik Butik VIP Sınıf</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-box__num">44+</span>
+                <span class="stat-box__label">Türkiye Geneli Kurumsal Deneme</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-box__num">1’e 1</span>
+                <span class="stat-box__label">Akademik Koçluk &amp; Özel Etüt</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-box__num">%96</span>
+                <span class="stat-box__label">Hedef Lise &amp; Üniversite Başarısı</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. DERSHANE TANITIMI & VIP EĞİTİM SİSTEMİ (BOLU) -->
+        <article class="branch-section" data-section="sec-tanitim" data-cat-group="tanitim">
+          <div class="section-header">
+            <span class="section-kicker">01 • KURUMSAL TANITIM • BOLU MERKEZ</span>
+            <h2 class="section-title">Pınar Alper VIP Bolu Eğitim Modeli</h2>
+            <p class="section-desc">
+              Kalabalık sınıflarda kaybolan değil; her kazanımı birebir takip edilen, eksikleri yapay zeka destekli karnelerle anında tamamlanan VIP akademi sistemi.
+            </p>
+          </div>
+
+          <div class="feature-grid">
+            <div class="feature-card">
+              <div class="feature-card__head">
+                <span class="feature-card__index">01</span>
+                <span class="feature-card__tag">BUTİK AKADEMİ</span>
+              </div>
+              <h3>6-8 Kişilik VIP Derslikler</h3>
+              <p>
+                Bolu Merkez kampüsümüzde her öğrenci kendi akademik hızına ve seviyesine uygun homojen VIP sınıflarda, öğretmeniyle göz teması kurarak aktif ders işler.
+              </p>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-card__head">
+                <span class="feature-card__index">02</span>
+                <span class="feature-card__tag">BİREBİR KOÇLUK</span>
+              </div>
+              <h3>Kişiye Özel Haftalık Reçete &amp; Koçluk</h3>
+              <p>
+                Her öğrencimize atanan eğitim koçu; haftalık soru hedeflerini, branş bazlı net gelişimini, uyku ve ekran yönetimini birebir görüşmelerle planlar.
+              </p>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-card__head">
+                <span class="feature-card__index">03</span>
+                <span class="feature-card__tag">NOKTA ATIŞI ETÜT</span>
+              </div>
+              <h3>Sınırsız Birebir Soru Çözüm Ofisleri</h3>
+              <p>
+                Deneme sınavı sonrasında yanlış yapılan veya boş bırakılan her kazanım için branş öğretmenlerimizle birebir masa başı konu tamamlama etüdü yapılır.
+              </p>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-card__head">
+                <span class="feature-card__index">04</span>
+                <span class="feature-card__tag">VIP KÜTÜPHANE</span>
+              </div>
+              <h3>Sessiz Çalışma Kabinleri &amp; Veli Takibi</h3>
+              <p>
+                Saat 21:30’a kadar açık nöbetçi öğretmen eşliğindeki VIP çalışma salonumuzda telefon kilit dolapları ve dijital giriş-çıkış veli bildirim sistemi uygulanır.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. ORTAOKUL & LİSE EĞİTİM PROGRAMLARI (KAYDIRILABİLİR KATEGORİ KARTLARI - BOLU) -->
+        <article class="branch-section" data-section="sec-programlar" data-cat-group="programlar">
+          <div class="section-header">
+            <div class="section-header__row">
+              <div>
+                <span class="section-kicker">02 • EĞİTİM KADEMELERİ • BOLU MERKEZ</span>
+                <h2 class="section-title">Ortaokul (LGS) &amp; Lise (YKS) VIP Programları</h2>
+              </div>
+              <div class="level-filter-pills" data-branch-level-filter="bolu">
+                <button type="button" class="mini-pill active" data-level="all">Tümü</button>
+                <button type="button" class="mini-pill" data-level="ortaokul">Ortaokul (5-8)</button>
+                <button type="button" class="mini-pill" data-level="lise">Lise (9-12 &amp; Mezun)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="programs-carousel" data-program-list="bolu">
+            <!-- Ortaokul LGS VIP -->
+            <div class="program-card" data-level-item="ortaokul">
+              <div class="program-card__badge-row">
+                <span class="p-badge p-badge--accent">ORTAOKUL • 8. SINIF</span>
+                <span class="p-quota">Kontenjan: 8 Kişi / Sınıf</span>
+              </div>
+              <h3>LGS VIP Derece &amp; Fen Lisesi Hazırlık</h3>
+              <p>
+                Bolu Fen Lisesi ve Türkiye’nin seçkin proje liselerini hedefleyen 8. sınıf öğrencilerimiz için yeni nesil beceri temelli soru çözüm atölyeleri ve yoğunlaştırılmış LGS kampı.
+              </p>
+              <ul class="program-list">
+                <li>Haftalık Türkiye Geneli kurumsal LGS deneme sınavı</li>
+                <li>Matematik, Fen ve Türkçe yeni nesil muhakeme atölyesi</li>
+                <li>Eksik kazanıma göre zorunlu birebir etüt programı</li>
+                <li>Günlük ödev kontrolü ve veli karne raporlaması</li>
+              </ul>
+              <div class="program-card__footer">
+                <button type="button" class="btn-card-action" data-open-contact="bolu" data-subject="Bolu Şubesi - 8. Sınıf LGS VIP Programı">
+                  Program Detayı &amp; Kayıt →
+                </button>
+              </div>
+            </div>
+
+            <!-- Ortaokul 5-6-7 VIP -->
+            <div class="program-card" data-level-item="ortaokul">
+              <div class="program-card__badge-row">
+                <span class="p-badge">ORTAOKUL • 5, 6 VE 7. SINIF</span>
+                <span class="p-quota">Temel &amp; İleri Grup</span>
+              </div>
+              <h3>Ortaokul Akademik Temel &amp; Erken LGS VIP</h3>
+              <p>
+                Okul yazılılarında tam başarı, İOKBS bursluluk sınavı hazırlığı ve 8. sınıfa geçmeden önce sağlam analitik düşünme altyapısı kazandıran VIP destek programı.
+              </p>
+              <ul class="program-list">
+                <li>MEB yeni müfredat açık uçlu okul yazılı provaları</li>
+                <li>7. sınıftan itibaren erken LGS yeni nesil soru adaptasyonu</li>
+                <li>Hafta içi okul sonrası ödev takip &amp; soru çözüm kulübü</li>
+                <li>Aylık kurumsal kazanım değerlendirme sınavları</li>
+              </ul>
+              <div class="program-card__footer">
+                <button type="button" class="btn-card-action" data-open-contact="bolu" data-subject="Bolu Şubesi - 5-6-7. Sınıf Ortaokul VIP">
+                  Program Detayı &amp; Kayıt →
+                </button>
+              </div>
+            </div>
+
+            <!-- Lise 12 & Mezun YKS VIP -->
+            <div class="program-card" data-level-item="lise">
+              <div class="program-card__badge-row">
+                <span class="p-badge p-badge--accent">LİSE • 12. SINIF &amp; MEZUN</span>
+                <span class="p-quota">Sayısal • EA • Sözel</span>
+              </div>
+              <h3>YKS (TYT - AYT) VIP Derece &amp; Tıp/Mühendislik/Hukuk</h3>
+              <p>
+                Yüksek hedefli 12. sınıf ve mezun öğrencilerimiz için TYT hız-kondisyon kampları, derinlemesine AYT konu hakimiyeti ve Türkiye Geneli deneme kulübü.
+              </p>
+              <ul class="program-list">
+                <li>Yıl boyunca 44+ Türkiye Geneli (Özdebir, Töder, 3D vb.) deneme</li>
+                <li>Her öğrenciye özel çalışma kabini ve sabah 08:30–21:30 kütüphane</li>
+                <li>AYT Matematik, Fizik, Kimya, Biyoloji ve Edebiyat özel fasikül kampı</li>
+                <li>Birebir tercih danışmanlığı ve sınav kaygısı yönetimi</li>
+              </ul>
+              <div class="program-card__footer">
+                <button type="button" class="btn-card-action" data-open-contact="bolu" data-subject="Bolu Şubesi - 12. Sınıf / Mezun YKS VIP">
+                  Program Detayı &amp; Kayıt →
+                </button>
+              </div>
+            </div>
+
+            <!-- Lise 9-10-11 VIP -->
+            <div class="program-card" data-level-item="lise">
+              <div class="program-card__badge-row">
+                <span class="p-badge">LİSE • 9, 10 VE 11. SINIF</span>
+                <span class="p-quota">OBP &amp; TYT Bitirme</span>
+              </div>
+              <h3>Lise Ara Sınıf OBP Koruma &amp; 11. Sınıf Erken YKS</h3>
+              <p>
+                YKS yerleştirme puanını doğrudan etkileyen okul başarı puanını (OBP) en üst seviyede tutarken 11. sınıfta TYT konularını eksiksiz tamamlayan VIP program.
+              </p>
+              <ul class="program-list">
+                <li>11. sınıflara özel TYT Matematik &amp; Paragraf-Problem bitirme kampı</li>
+                <li>9 ve 10. sınıflarda okul sınavları öncesi birebir yazılı hazırlık</li>
+                <li>Düzenli Türkiye Geneli ara sınıf kurumsal deneme sınavları</li>
+                <li>Birebir akademik koçluk ile disiplinli ders çalışma alışkanlığı</li>
+              </ul>
+              <div class="program-card__footer">
+                <button type="button" class="btn-card-action" data-open-contact="bolu" data-subject="Bolu Şubesi - 9-10-11. Sınıf Lise VIP">
+                  Program Detayı &amp; Kayıt →
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. TÜRKİYE GENELİ SINAVLAR MERKEZİ (BOLU ŞUBESİ) -->
+        <article class="branch-section" id="bolu-sinavlar" data-section="sec-sinavlar" data-cat-group="sinavlar">
+          <div class="section-header">
+            <span class="section-kicker">03 • TÜRKİYE GENELİ SINAV MERKEZİ • BOLU</span>
+            <h2 class="section-title">Bolu Şubesi Türkiye Geneli Deneme Sınavları</h2>
+            <p class="section-desc">
+              Pınar Alper VIP Bolu Merkez Şubesi, Türkiye’nin en prestijli yayınlarının resmi sınav uygulama merkezidir. Kurum dışı öğrenciler de bireysel başvuru yaparak Türkiye sıralamalarını görebilirler.
+            </p>
+          </div>
+
+          <!-- Sıradaki Türkiye Geneli Sınav Öne Çıkan Banner -->
+          <div class="next-exam-banner">
+            <div class="next-exam-banner__info">
+              <span class="live-pill">● SIRADAKİ TÜRKİYE GENELİ SINAV • BOLU MERKEZ</span>
+              <h3>ÖZDEBİR Yayınları Türkiye Geneli YKS (TYT-AYT) &amp; LGS Denemesi</h3>
+              <p>Türkiye geneli yüz binlerce öğrenciyle aynı anda gerçek sınav provası, optik okuma ve mikro-konu analizli Türkiye sıralama karnesi.</p>
+            </div>
+            <div class="next-exam-banner__actions">
+              <div class="countdown-strip" data-countdown="bolu">
+                <div class="cd-unit"><span class="cd-num" data-cd-days>05</span><small>Gün</small></div>
+                <div class="cd-unit"><span class="cd-num" data-cd-hours>18</span><small>Saat</small></div>
+                <div class="cd-unit"><span class="cd-num" data-cd-mins>42</span><small>Dk</small></div>
+              </div>
+              <div class="next-exam-btns">
+                <button
+                  type="button"
+                  class="btn-primary btn-sm"
+                  data-register-exam="ÖZDEBİR Türkiye Geneli YKS / LGS Deneme Sınavı"
+                  data-exam-branch="Bolu Merkez VIP Şubesi"
+                >
+                  Hemen Sınava Kayıt Ol
+                </button>
+                <button type="button" class="btn-secondary btn-sm" data-open-sample-report="Bolu Merkez VIP Şubesi">
+                  Örnek TG Karne Gör
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sınav Filtre Sekmeleri -->
+          <div class="exam-filter-bar" data-exam-filter-group="bolu">
+            <button type="button" class="exam-tab active" data-filter="all">Tüm TG Sınavlar (7)</button>
+            <button type="button" class="exam-tab" data-filter="lgs">Ortaokul • LGS (3)</button>
+            <button type="button" class="exam-tab" data-filter="yks">Lise • TYT / AYT (3)</button>
+            <button type="button" class="exam-tab" data-filter="bursluluk">VIP Bursluluk (1)</button>
+          </div>
+
+          <!-- Türkiye Geneli Sınav Listesi (Bolu) -->
+          <div class="exam-cards-grid" data-exam-list="bolu">
+            <!-- Sınav 1 -->
+            <div class="exam-card" data-exam-type="yks">
+              <div class="exam-card__top">
+                <span class="publisher-badge">ÖZDEBİR YAYINLARI • TG-4</span>
+                <span class="status-badge status-badge--open">Kayıt Açık</span>
+              </div>
+              <h4>Özdebir Türkiye Geneli YKS (TYT &amp; AYT) Kurumsal Deneme</h4>
+              <div class="exam-meta">
+                <span>🎓 11, 12. Sınıf &amp; Mezun</span>
+                <span>📅 Cumartesi - Pazar (2 Oturum)</span>
+                <span>📍 Bolu Merkez Kampüsü</span>
+              </div>
+              <p class="exam-note">Gerçek ÖSYM kitapçık formatı, Türkiye-İl-Kurum sıralaması ve branş bazlı kazanım analiz karnesi dahildir.</p>
+              <div class="exam-card__bottom">
+                <span class="exam-quota">Son 14 Dış Kontenjan</span>
+                <button
+                  type="button"
+                  class="btn-exam-apply"
+                  data-register-exam="Özdebir Türkiye Geneli YKS (TYT-AYT) Denemesi"
+                  data-exam-branch="Bolu Merkez VIP Şubesi"
+                >
+                  Sınava Başvur →
+                </button>
+              </div>
+            </div>
+
+            <!-- Sınav 2 -->
+            <div class="exam-card" data-exam-type="lgs">
+              <div class="exam-card__top">
+                <span class="publisher-badge">ÖZDEBİR YAYINLARI • LGS TG-4</span>
+                <span class="status-badge status-badge--open">Kayıt Açık</span>
+              </div>
+              <h4>Özdebir Türkiye Geneli 8. Sınıf LGS Tam Prova Sınavı</h4>
+              <div class="exam-meta">
+                <span>🎓 Ortaokul 8. Sınıf</span>
+                <span>📅 Cumartesi 09:30 (Sözel + Sayısal)</span>
+                <span>📍 Bolu Merkez Kampüsü</span>
+              </div>
+              <p class="exam-note">MEB LGS standartlarında 45 sözel + 40 sayısal soru, yüzdelik dilim simülasyonu ve birebir sınav karnesi analizi.</p>
+              <div class="exam-card__bottom">
+                <span class="exam-quota">Son 11 Dış Kontenjan</span>
+                <button
+                  type="button"
+                  class="btn-exam-apply"
+                  data-register-exam="Özdebir Türkiye Geneli 8. Sınıf LGS Denemesi"
+                  data-exam-branch="Bolu Merkez VIP Şubesi"
+                >
+                  Sınava Başvur →
+                </button>
+              </div>
+            </div>
+
+            <!-- Sınav 3 -->
+            <div class="exam-card" data-exam-type="yks">
+              <div class="exam-card__top">
+                <span class="publisher-badge">3D YAYINLARI • SIMÜLASYON</span>
+                <span class="status-badge status-badge--open">Kayıt Açık</span>
+              </div>
+              <h4>3D Yayınları Türkiye Geneli TYT - AYT Derece Sınavı</h4>
+              <div class="exam-meta">
+                <span>🎓 11, 12. Sınıf &amp; Mezun</span>
+                <span>📅 Cuma - Cumartesi Oturumları</span>
+                <span>📍 Bolu Merkez Kampüsü</span>
+              </div>
+              <p class="exam-note">Tamamı video çözümlü, yüksek seçicilikte yeni nesil sorular ve nokta atışı konu eksiği tespit raporu.</p>
+              <div class="exam-card__bottom">
+                <span class="exam-quota">Kontenjan Mevcut</span>
+                <button
+                  type="button"
+                  class="btn-exam-apply"
+                  data-register-exam="3D Yayınları Türkiye Geneli TYT-AYT Sınavı"
+                  data-exam-branch="Bolu Merkez VIP Şubesi"
+                >
+                  Sınava Başvur →
+                </button>
+              </div>
+            </div>
+
+            <!-- Sınav 4 -->
+            <div class="exam-card" data-exam-type="lgs">
+              <div class="exam-card__top">
+                <span class="publisher-badge">TÖDER &amp; HIZ YAYINLARI</span>
+                <span class="status-badge status-badge--open">Kayıt Açık</span>
+              </div>
+              <h4>Türkiye Geneli Ortaokul 7 &amp; 8. Sınıf LGS Kurumsal Deneme</h4>
+              <div class="exam-meta">
+                <span>🎓 Ortaokul 7. ve 8. Sınıf</span>
+                <span>📅 Pazar 10:00 (Tek Merkez)</span>
+                <span>📍 Bolu Merkez Kampüsü</span>
+              </div>
+              <p class="exam-note">Beceri temelli grafik-tablo yorumlama soruları ve sınav sonrası Bolu şubemizde ücretsiz karne değerlendirme görüşmesi.</p>
+              <div class="exam-card__bottom">
+                <span class="exam-quota">Kontenjan Mevcut</span>
+                <button
+                  type="button"
+                  class="btn-exam-apply"
+                  data-register-exam="TÖDER & Hız Yayınları Türkiye Geneli LGS Denemesi"
+                  data-exam-branch="Bolu Merkez VIP Şubesi"
+                >
+                  Sınava Başvur →
+                </button>
+              </div>
+            </div>
+
+            <!-- Sınav 5 -->
+            <div class="exam-card" data-exam-type="yks">
+              <div class="exam-card__top">
+                <span class="publisher-badge">TÖDER &amp; BİLGİ SARMAL</span>
+                <span class="status-badge status-badge--open">Ön Kayıt</span>
+              </div>
+              <h4>TÖDER Türkiye Geneli YKS-2 (TYT + AYT) Sınavı</h4>
+              <div class="exam-meta">
+                <span>🎓 12. Sınıf &amp; Mezun</span>
+                <span>📅 Hafta Sonu 10:00</span>
+                <span>📍 Bolu Merkez Kampüsü</span>
+              </div>
+              <p class="exam-note">Türkiye’nin en geniş katılımlı kurumsal YKS provalarından biri; gerçek sınav saati ve salon disipliniyle uygulanır.</p>
+              <div class="exam-card__bottom">
+                <span class="exam-quota">Ön Kayıt Alınıyor</span>
+                <button
+                  type="button"
+                  class="btn-exam-apply"
+                  data-register-exam="TÖDER Türkiye Geneli YKS-2 Sınavı"
+                  data-exam-branch="Bolu Merkez VIP Şubesi"
+                >
+                  Sınava Başvur →
+                </button>
+              </div>
+            </div>
+
+            <!-- Sınav 6 -->
+            <div class="exam-card" data-exam-type="lgs">
+              <div class="exam-card__top">
+                <span class="publisher-badge">OKYANUS &amp; PALME TG</span>
+                <span class="status-badge status-badge--open">Ön Kayıt</span>
+              </div>
+              <h4>Türkiye Geneli 5, 6, 7 ve 8. Sınıf Kazanım &amp; LGS Sınavı</h4>
+              <div class="exam-meta">
+                <span>🎓 Ortaokul 5, 6, 7, 8. Sınıf</span>
+                <span>📅 Cumartesi 10:00 / 14:00</span>
+                <span>📍 Bolu Merkez Kampüsü</span>
+              </div>
+              <p class="exam-note">Tüm ortaokul kademeleri için Türkiye geneli yüzdelik dilim ve ders-konu bazlı gelişim karnesi.</p>
+              <div class="exam-card__bottom">
+                <span class="exam-quota">Ön Kayıt Alınıyor</span>
+                <button
+                  type="button"
+                  class="btn-exam-apply"
+                  data-register-exam="Okyanus & Palme Türkiye Geneli Ortaokul Denemesi"
+                  data-exam-branch="Bolu Merkez VIP Şubesi"
+                >
+                  Sınava Başvur →
+                </button>
+              </div>
+            </div>
+
+            <!-- Sınav 7: Bursluluk -->
+            <div class="exam-card exam-card--featured" data-exam-type="bursluluk">
+              <div class="exam-card__top">
+                <span class="publisher-badge">PINAR ALPER VIP • ÖZEL</span>
+                <span class="status-badge status-badge--free">Ücretsiz Başvuru</span>
+              </div>
+              <h4>Pınar Alper VIP Bolu Bursluluk &amp; Akademik Kabul Sınavı</h4>
+              <div class="exam-meta">
+                <span>🎓 4, 5, 6, 7, 8, 9, 10 ve 11. Sınıflar</span>
+                <span>📅 Cumartesi &amp; Pazar Seansları</span>
+                <span>📍 Bolu Merkez Kampüsü</span>
+              </div>
+              <p class="exam-note">Dereceye giren öğrencilerimize %100’e varan VIP eğitim bursu ve tüm katılımcılara birebir akademik yol haritası analizi.</p>
+              <div class="exam-card__bottom">
+                <span class="exam-quota">Ücretsiz Sınav Giriş Belgesi</span>
+                <button
+                  type="button"
+                  class="btn-exam-apply"
+                  data-register-exam="Pınar Alper VIP Bolu Bursluluk ve Kabul Sınavı"
+                  data-exam-branch="Bolu Merkez VIP Şubesi"
+                >
+                  Ücretsiz Kayıt Ol →
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. HARİTADA KONUM & ULAŞIM (BOLU ŞUBESİ) -->
+        <article class="branch-section" id="bolu-harita" data-section="sec-harita" data-cat-group="harita">
+          <div class="section-header">
+            <span class="section-kicker">04 • HARİTADA KONUM • BOLU MERKEZ</span>
+            <h2 class="section-title">Bolu Merkez Şubesi Konum ve Ulaşım</h2>
+            <p class="section-desc">
+              Bolu Merkez İzzet Baysal Caddesi aksında, tüm toplu taşıma duraklarına ve okullara yürüme mesafesinde güvenli merkezi kampüs.
+            </p>
+          </div>
+
+          <div class="location-layout">
+            <div class="map-frame-card">
+              <div class="map-frame-card__header">
+                <span>📍 Pınar Alper VIP Akademi — Bolu Merkez Kampüsü</span>
+                <a
+                  href="https://www.google.com/maps/search/?api=1&amp;query=Bolu+Merkez+İzzet+Baysal+Caddesi"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="map-external-link"
+                >
+                  Google Haritalar’da Yol Tarifi Al ↗
+                </a>
+              </div>
+              <div class="map-embed-wrap">
+                <iframe
+                  title="Pınar Alper VIP Akademi Bolu Merkez Şubesi Harita Konumu"
+                  src="https://www.google.com/maps?q=40.7358,31.6061&amp;hl=tr&amp;z=15&amp;output=embed"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                ></iframe>
+              </div>
+            </div>
+
+            <div class="location-details-grid">
+              <div class="loc-detail-box">
+                <strong>🏛️ Açık Adres (Bolu)</strong>
+                <p>Tabaklar Mah. İzzet Baysal Cad. VIP Eğitim Plaza No: 42 Kat: 2-3, Merkez / BOLU</p>
+              </div>
+              <div class="loc-detail-box">
+                <strong>🚌 Ulaşım &amp; Durak Bilgisi</strong>
+                <p>İzzet Baysal Caddesi ve Valilik merkez otobüs duraklarına 2 dakika yürüme mesafesindedir.</p>
+              </div>
+              <div class="loc-detail-box">
+                <strong>🛡️ Kampüs Güvenliği</strong>
+                <p>Kartlı/dijital öğrenci geçiş sistemi, 7/24 güvenlik kamerası ve veli bekleme lobisi mevcuttur.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. İLETİŞİM BİLGİLERİ & VIP RANDEVU FORMU (BOLU ŞUBESİ) -->
+        <article class="branch-section" id="bolu-iletisim" data-section="sec-iletisim" data-cat-group="iletisim">
+          <div class="section-header">
+            <span class="section-kicker">05 • İLETİŞİM &amp; ÖN KAYIT • BOLU MERKEZ</span>
+            <h2 class="section-title">Bolu Şubesi İletişim ve Akademik Randevu</h2>
+            <p class="section-desc">
+              Bolu Merkez şubemizde VIP sınıflarımızı gezmek, Türkiye Geneli deneme kulübüne katılmak veya ücretsiz seviye tespit görüşmesi yapmak için bize ulaşın.
+            </p>
+          </div>
+
+          <div class="contact-grid">
+            <div class="contact-info-cards">
+              <div class="c-info-item">
+                <span class="c-info-item__icon">📞</span>
+                <div>
+                  <small>Bolu Şube Sabit &amp; VIP Danışma Hattı</small>
+                  <a href="tel:+903742150014">0 (374) 215 00 14</a>
+                  <a href="tel:+905423741401">0 (542) 374 14 01</a>
+                </div>
+              </div>
+
+              <div class="c-info-item">
+                <span class="c-info-item__icon">💬</span>
+                <div>
+                  <small>WhatsApp Öğrenci &amp; Veli Destek (Bolu)</small>
+                  <a href="https://wa.me/905423741401" target="_blank" rel="noopener noreferrer">
+                    WhatsApp’tan Hızlı Bilgi Al (0542 374 14 01) ↗
+                  </a>
+                </div>
+              </div>
+
+              <div class="c-info-item">
+                <span class="c-info-item__icon">🕒</span>
+                <div>
+                  <small>Çalışma &amp; VIP Kütüphane Saatleri</small>
+                  <span>Pazartesi – Pazar: 08:30 – 21:30</span>
+                </div>
+              </div>
+
+              <div class="c-info-item">
+                <span class="c-info-item__icon">✉️</span>
+                <div>
+                  <small>Kurumsal E-Posta</small>
+                  <a href="mailto:bolu@pinaralpervip.com">bolu@pinaralpervip.com</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bolu Şubesi Hızlı Randevu & Bilgi Formu -->
+            <form class="branch-contact-form" data-branch-form="Bolu Merkez VIP Şubesi">
+              <h3>Bolu Şubesi VIP Randevu &amp; Bilgi Formu</h3>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="boluName">Öğrenci veya Veli Adı Soyadı</label>
+                  <input type="text" id="boluName" name="fullName" required placeholder="Örn: Ahmet Yılmaz" />
+                </div>
+                <div class="form-field">
+                  <label for="boluPhone">Telefon Numarası</label>
+                  <input type="tel" id="boluPhone" name="phone" required placeholder="05XX XXX XX XX" />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="boluGrade">Sınıf / Kademe</label>
+                  <select id="boluGrade" name="grade" required>
+                    <option value="">Sınıf Seçiniz...</option>
+                    <option value="5. Sınıf (Ortaokul VIP)">5. Sınıf (Ortaokul VIP)</option>
+                    <option value="6. Sınıf (Ortaokul VIP)">6. Sınıf (Ortaokul VIP)</option>
+                    <option value="7. Sınıf (Erken LGS VIP)">7. Sınıf (Erken LGS VIP)</option>
+                    <option value="8. Sınıf (LGS Derece VIP)">8. Sınıf (LGS Derece VIP)</option>
+                    <option value="9. Sınıf (Lise VIP)">9. Sınıf (Lise VIP)</option>
+                    <option value="10. Sınıf (Lise VIP)">10. Sınıf (Lise VIP)</option>
+                    <option value="11. Sınıf (TYT-AYT Erken VIP)">11. Sınıf (TYT-AYT Erken VIP)</option>
+                    <option value="12. Sınıf (YKS Derece VIP)">12. Sınıf (YKS Derece VIP)</option>
+                    <option value="Mezun (YKS Tam Gün VIP)">Mezun (YKS Tam Gün VIP)</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="boluTopic">Başvuru Konusu</label>
+                  <select id="boluTopic" name="topic">
+                    <option value="VIP Dershane Kayıt & Ücret Bilgisi">VIP Dershane Kayıt &amp; Ücret Bilgisi</option>
+                    <option value="Türkiye Geneli Deneme Kulübü">Türkiye Geneli Deneme Kulübü</option>
+                    <option value="Ücretsiz Seviye Tespit & Koçluk Görüşmesi">Ücretsiz Seviye Tespit &amp; Koçluk Görüşmesi</option>
+                    <option value="Bursluluk Sınavı Başvurusu">Bursluluk Sınavı Başvurusu</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="boluMsg">Notunuz (İsteğe Bağlı)</label>
+                <textarea id="boluMsg" name="message" rows="2" placeholder="Hedeflediğiniz okul/bölüm veya sormak istediğiniz detay..."></textarea>
+              </div>
+
+              <button type="submit" class="btn-primary btn-full">
+                Bolu Şubesi Randevu Talebi Gönder
+              </button>
+              <div class="form-feedback" aria-live="polite"></div>
+            </form>
+          </div>
+        </article>
+
+        <!-- Şube Alt Bilgi -->
+        <footer class="branch-footer">
+          <img src="assets/monogram-gold.svg" alt="PA" class="branch-footer__mono" />
+          <p>© 2026 Pınar Alper VIP Akademi • <strong>Bolu Merkez Şubesi</strong> (Siyah &amp; Altın VIP Kampüs)</p>
+        </footer>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         MERKEZ KAYDIRILABİLİR AYIRICI (DRAGGABLE SPLIT DIVIDER HANDLE)
+         ========================================================================= -->
+    <div
+      class="split-divider"
+      id="splitDivider"
+      role="separator"
+      aria-orientation="vertical"
+      aria-label="Sol Bolu ve Sağ Gerede Şubesi Ekran Ayırıcısını Sürükleyin"
+      tabindex="0"
+    >
+      <div class="split-divider__line"></div>
+      <div class="split-divider__handle" title="Sola veya Sağa Sürükleyerek Şube Genişliğini Ayarlayın">
+        <span class="handle-side handle-side--bolu">◄ BOLU</span>
+        <div class="handle-medallion">
+          <span>⇄</span>
+        </div>
+        <span class="handle-side handle-side--gerede">GEREDE ►</span>
+      </div>
+    </div>
+
+    <!-- =========================================================================
+         SAĞ TARAF: GEREDE VIP ŞUBESİ (LOGO PDF ÜST TEMA: BEYAZ & SİYAH)
+         ========================================================================= -->
+    <section class="branch-pane branch-pane--gerede" id="geredePane" aria-label="Gerede VIP Şubesi">
+      <!-- Daraltıldığında Görünecek Dikey Hızlı Açma Kulakçığı -->
+      <button type="button" class="collapsed-dock collapsed-dock--gerede" id="dockOpenGerede" aria-label="Gerede Şubesini Aç">
+        <img src="assets/monogram-black.svg" alt="Gerede Monogram" class="collapsed-dock__logo" />
+        <span class="collapsed-dock__title">❮ GEREDE VIP ŞUBESİ — AÇMAK İÇİN TIKLAYIN</span>
+      </button>
+
+      <div class="branch-content">
+        <!-- Şube Üst Durum Çubuğu -->
+        <div class="branch-topbar">
+          <div class="branch-topbar__left">
+            <span class="status-pulse status-pulse--black"></span>
+            <span class="branch-code">ŞUBE 02 • GEREDE KAMPÜSÜ</span>
+          </div>
+          <div class="branch-topbar__right">
+            <span class="level-tag">ORTAOKUL (5-8 / LGS)</span>
+            <span class="level-tag">LİSE (9-12 / YKS &amp; MEZUN)</span>
+            <button type="button" class="btn-pane-expand" data-expand="gerede" title="Gerede Şubesini Tam Ekran İncele">
+              Tam Genişlik ⤢
+            </button>
+          </div>
+        </div>
+
+        <!-- 1. HERO & KURUMSAL KİMLİK (GEREDE) -->
+        <article class="branch-section section-hero" data-section="sec-hero" data-cat-group="tanitim">
+          <div class="hero-card">
+            <div class="hero-logo-frame hero-logo-frame--gerede">
+              <img src="assets/logo-gerede-black.svg" alt="Pınar Alper Akademi Gerede Beyaz Siyah Logo" class="branch-main-logo" />
+            </div>
+
+            <div class="hero-copy">
+              <div class="eyebrow-badge">
+                <span>✦ GEREDE VIP DERSHANE &amp; AKADEMİ</span>
+              </div>
+              <h1 class="hero-title">
+                Gerede’de <span class="text-accent">Akademik Zarafet</span>, Butik Eğitim ve Sınav Merkezi
+              </h1>
+              <p class="hero-lead">
+                <strong>Pınar Alper VIP Akademi Gerede Şubesi</strong> olarak; Gerede’deki ortaokul (5, 6, 7, 8. sınıf LGS) ve lise (9, 10, 11, 12. sınıf &amp; mezun YKS / TYT-AYT) öğrencilerimize şehir dışına gitmeye gerek kalmadan en üst düzey VIP derslik, birebir koçluk ve Türkiye Geneli kurumsal deneme sınavı imkanı sunuyoruz.
+              </p>
+
+              <div class="hero-cta-row">
+                <a href="#gerede-sinavlar" class="btn-primary" data-scroll-within="geredePane" data-target-sec="sec-sinavlar">
+                  Türkiye Geneli Sınav Takvimi
+                </a>
+                <a href="#gerede-iletisim" class="btn-secondary" data-scroll-within="geredePane" data-target-sec="sec-iletisim">
+                  Ücretsiz Tanışma &amp; Seviye Tespit
+                </a>
+                <a href="#gerede-harita" class="btn-ghost" data-scroll-within="geredePane" data-target-sec="sec-harita">
+                  📍 Haritada Gör
+                </a>
+              </div>
+            </div>
+
+            <!-- İstatistik Şeridi -->
+            <div class="stats-grid">
+              <div class="stat-box">
+                <span class="stat-box__num">Max 8</span>
+                <span class="stat-box__label">Kişilik Butik VIP Sınıf</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-box__num">44+</span>
+                <span class="stat-box__label">Türkiye Geneli Kurumsal Deneme</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-box__num">1’e 1</span>
+                <span class="stat-box__label">Branş Etüdü &amp; Sınav Koçluğu</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-box__num">%95</span>
+                <span class="stat-box__label">LGS &amp; YKS Net Artış Başarısı</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. DERSHANE TANITIMI & VIP EĞİTİM SİSTEMİ (GEREDE) -->
+        <article class="branch-section" data-section="sec-tanitim" data-cat-group="tanitim">
+          <div class="section-header">
+            <span class="section-kicker">01 • KURUMSAL TANITIM • GEREDE ŞUBESİ</span>
+            <h2 class="section-title">Pınar Alper VIP Gerede Eğitim Modeli</h2>
+            <p class="section-desc">
+              Gerede şubemizde her öğrencimizin potansiyelini zirveye taşıyan disiplinli, sade ve sonuç odaklı VIP eğitim mimarisi.
+            </p>
+          </div>
+
+          <div class="feature-grid">
+            <div class="feature-card">
+              <div class="feature-card__head">
+                <span class="feature-card__index">01</span>
+                <span class="feature-card__tag">BUTİK SINIFLAR</span>
+              </div>
+              <h3>Seviye Gruplu 6-8 Kişilik VIP Derslikler</h3>
+              <p>
+                Gerede şubemizde öğrencilerimiz kalabalık amfiler yerine, her sorunun anında sorulabildiği ferah ve yüksek konsantrasyonlu butik VIP sınıflarda eğitim alır.
+              </p>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-card__head">
+                <span class="feature-card__index">02</span>
+                <span class="feature-card__tag">AKADEMİK KOÇLUK</span>
+              </div>
+              <h3>Haftalık Birebir Koçluk &amp; Ödev Takibi</h3>
+              <p>
+                Öğrencimizin okul dersleri, deneme netleri ve soru bankası ilerlemesi her hafta eğitim koçu tarafından çizelgelenir ve velimizle şeffaf şekilde paylaşılır.
+              </p>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-card__head">
+                <span class="feature-card__index">03</span>
+                <span class="feature-card__tag">BİREBİR ETÜT</span>
+              </div>
+              <h3>Eksik Konu Kapatma &amp; Soru Çözüm Saatleri</h3>
+              <p>
+                Türkiye Geneli deneme karnesinde tespit edilen her konu eksiği için ilgili branş öğretmeniyle birebir randevulu etüt tanımlanır; hiçbir konu yarım bırakılmaz.
+              </p>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-card__head">
+                <span class="feature-card__index">04</span>
+                <span class="feature-card__tag">ÇALIŞMA SALONU</span>
+              </div>
+              <h3>Disiplinli VIP Kütüphane &amp; Kamp Düzeni</h3>
+              <p>
+                Evde dikkat dağınıklığı yaşayan öğrencilerimiz için Gerede merkezdeki şubemizde akşam 21:00’e kadar gözetmen öğretmen eşliğinde sessiz çalışma ortamı sunulur.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. ORTAOKUL & LİSE EĞİTİM PROGRAMLARI (KAYDIRILABİLİR KATEGORİ KARTLARI - GEREDE) -->
+        <article class="branch-section" data-section="sec-programlar" data-cat-group="programlar">
+          <div class="section-header">
+            <div class="section-header__row">
+              <div>
+                <span class="section-kicker">02 • EĞİTİM KADEMELERİ • GEREDE ŞUBESİ</span>
+                <h2 class="section-title">Ortaokul (LGS) &amp; Lise (YKS) VIP Programları</h2>
+              </div>
+              <div class="level-filter-pills" data-branch-level-filter="gerede">
+                <button type="button" class="mini-pill active" data-level="all">Tümü</button>
+                <button type="button" class="mini-pill" data-level="ortaokul">Ortaokul (5-8)</button>
+                <button type="button" class="mini-pill" data-level="lise">Lise (9-12 &amp; Mezun)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="programs-carousel" data-program-list="gerede">
+            <!-- Ortaokul LGS VIP -->
+            <div class="program-card" data-level-item="ortaokul">
+              <div class="program-card__badge-row">
+                <span class="p-badge p-badge--accent">ORTAOKUL • 8. SINIF</span>
+                <span class="p-quota">Kontenjan: 8 Kişi / Sınıf</span>
+              </div>
+              <h3>Gerede LGS VIP Derece &amp; Fen Lisesi Hazırlık</h3>
+              <p>
+                Gerede’den Fen Liseleri ve Türkiye’nin önde gelen nitelikli liselerini hedefleyen 8. sınıf öğrencilerimiz için yoğunlaştırılmış yeni nesil soru ve deneme programı.
+              </p>
+              <ul class="program-list">
+                <li>Her hafta Türkiye Geneli kurumsal LGS deneme sınavı</li>
+                <li>Sayısal (Matematik-Fen) yeni nesil problem çözme kampları</li>
+                <li>Birebir soru çözüm saatleri ve yanlış soru defteri takibi</li>
+                <li>Veliye haftalık SMS ve dijital karne bilgilendirmesi</li>
+              </ul>
+              <div class="program-card__footer">
+                <button type="button" class="btn-card-action" data-open-contact="gerede" data-subject="Gerede Şubesi - 8. Sınıf LGS VIP Programı">
+                  Program Detayı &amp; Kayıt →
+                </button>
+              </div>
+            </div>
+
+            <!-- Ortaokul 5-6-7 VIP -->
+            <div class="program-card" data-level-item="ortaokul">
+              <div class="program-card__badge-row">
+                <span class="p-badge">ORTAOKUL • 5, 6 VE 7. SINIF</span>
+                <span class="p-quota">Temel &amp; Bursluluk</span>
+              </div>
+              <h3>Ortaokul Okul Destek, Bursluluk &amp; Erken LGS VIP</h3>
+              <p>
+                5, 6 ve 7. sınıf öğrencilerimizin okul yazılılarından en yüksek notları almasını sağlayan, aynı zamanda LGS mantığını erken yaşta oturtan butik eğitim.
+              </p>
+              <ul class="program-list">
+                <li>Okul yazılı haftalarında özel yazılı hazırlık kampları</li>
+                <li>5, 6 ve 7. sınıf İOKBS Devlet Bursluluk Sınavı özel hazırlığı</li>
+                <li>Haftalık düzenli ödev kontrolü ve okuma-yorumlama atölyesi</li>
+                <li>Kurumsal kazanım değerlendirme denemeleri</li>
+              </ul>
+              <div class="program-card__footer">
+                <button type="button" class="btn-card-action" data-open-contact="gerede" data-subject="Gerede Şubesi - 5-6-7. Sınıf Ortaokul VIP">
+                  Program Detayı &amp; Kayıt →
+                </button>
+              </div>
+            </div>
+
+            <!-- Lise 12 & Mezun YKS VIP -->
+            <div class="program-card" data-level-item="lise">
+              <div class="program-card__badge-row">
+                <span class="p-badge p-badge--accent">LİSE • 12. SINIF &amp; MEZUN</span>
+                <span class="p-quota">Sayısal • EA • Sözel</span>
+              </div>
+              <h3>Gerede YKS (TYT - AYT) VIP Derece &amp; Mezun Kampı</h3>
+              <p>
+                12. sınıf ve mezun öğrencilerimiz için Gerede şubemizde sabah 08:30’dan akşam 21:00’e kadar tam disiplinli konu anlatımı, birebir etüt ve Türkiye Geneli deneme kulübü.
+              </p>
+              <ul class="program-list">
+                <li>44+ Türkiye Geneli kurumsal TYT ve AYT deneme sınavı</li>
+                <li>Her öğrenciye özel kütüphane masası ve günlük çalışma kampı</li>
+                <li>TYT süre yönetimi ve AYT branş bazlı derinleştirilmiş fasiküller</li>
+                <li>Birebir akademik koçluk ve üniversite tercih danışmanlığı</li>
+              </ul>
+              <div class="program-card__footer">
+                <button type="button" class="btn-card-action" data-open-contact="gerede" data-subject="Gerede Şubesi - 12. Sınıf / Mezun YKS VIP">
+                  Program Detayı &amp; Kayıt →
+                </button>
+              </div>
+            </div>
+
+            <!-- Lise 9-10-11 VIP -->
+            <div class="program-card" data-level-item="lise">
+              <div class="program-card__badge-row">
+                <span class="p-badge">LİSE • 9, 10 VE 11. SINIF</span>
+                <span class="p-quota">OBP &amp; Erken YKS</span>
+              </div>
+              <h3>Lise Ara Sınıf (9-10-11) VIP Akademik Hazırlık</h3>
+              <p>
+                Lise yıllarının başından itibaren yüksek diploma notu (OBP) sağlayan ve 11. sınıfta TYT konularını bitirerek 12. sınıfa büyük avantajla başlatan program.
+              </p>
+              <ul class="program-list">
+                <li>11. sınıflarda TYT Matematik, Türkçe ve Fen yaz-kış bitirme kampı</li>
+                <li>9 ve 10. sınıf okul yazılılarına birebir branş desteği</li>
+                <li>Türkiye Geneli 9, 10 ve 11. sınıf kurumsal deneme sınavları</li>
+                <li>Düzenli koçluk görüşmeleriyle verimli çalışma disiplini</li>
+              </ul>
+              <div class="program-card__footer">
+                <button type="button" class="btn-card-action" data-open-contact="gerede" data-subject="Gerede Şubesi - 9-10-11. Sınıf Lise VIP">
+                  Program Detayı &amp; Kayıt →
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. TÜRKİYE GENELİ SINAVLAR MERKEZİ (GEREDE ŞUBESİ) -->
+        <article class="branch-section" id="gerede-sinavlar" data-section="sec-sinavlar" data-cat-group="sinavlar">
+          <div class="section-header">
+            <span class="section-kicker">03 • TÜRKİYE GENELİ SINAV MERKEZİ • GEREDE</span>
+            <h2 class="section-title">Gerede Şubesi Türkiye Geneli Deneme Sınavları</h2>
+            <p class="section-desc">
+              Pınar Alper VIP Gerede Şubesi, Gerede’deki tüm ortaokul ve lise öğrencilerinin Türkiye Geneli kurumsal deneme sınavlarına katılabileceği yetkili sınav merkezidir.
+            </p>
+          </div>
+
+          <!-- Sıradaki Türkiye Geneli Sınav Öne Çıkan Banner -->
+          <div class="next-exam-banner">
+            <div class="next-exam-banner__info">
+              <span class="live-pill">● SIRADAKİ TÜRKİYE GENELİ SINAV • GEREDE ŞUBESİ</span>
+              <h3>ÖZDEBİR Yayınları Türkiye Geneli YKS (TYT-AYT) &amp; LGS Denemesi</h3>
+              <p>Gerede şubemizde Bolu ve tüm Türkiye ile eş zamanlı uygulanan, optik değerlendirmeli ve Türkiye yüzdelik dilim karneli kurumsal deneme.</p>
+            </div>
+            <div class="next-exam-banner__actions">
+              <div class="countdown-strip" data-countdown="gerede">
+                <div class="cd-unit"><span class="cd-num" data-cd-days>05</span><small>Gün</small></div>
+                <div class="cd-unit"><span class="cd-num" data-cd-hours>18</span><small>Saat</small></div>
+                <div class="cd-unit"><span class="cd-num" data-cd-mins>42</span><small>Dk</small></div>
+              </div>
+              <div class="next-exam-btns">
+                <button
+                  type="button"
+                  class="btn-primary btn-sm"
+                  data-register-exam="ÖZDEBİR Türkiye Geneli YKS / LGS Deneme Sınavı"
+                  data-exam-branch="Gerede VIP Şubesi"
+                >
+                  Hemen Sınava Kayıt Ol
+                </button>
+                <button type="button" class="btn-secondary btn-sm" data-open-sample-report="Gerede VIP Şubesi">
+                  Örnek TG Karne Gör
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sınav Filtre Sekmeleri -->
+          <div class="exam-filter-bar" data-exam-filter-group="gerede">
+            <button type="button" class="exam-tab active" data-filter="all">Tüm TG Sınavlar (7)</button>
+            <button type="button" class="exam-tab" data-filter="lgs">Ortaokul • LGS (3)</button>
+            <button type="button" class="exam-tab" data-filter="yks">Lise • TYT / AYT (3)</button>
+            <button type="button" class="exam-tab" data-filter="bursluluk">VIP Bursluluk (1)</button>
+          </div>
+
+          <!-- Türkiye Geneli Sınav Listesi (Gerede) -->
+          <div class="exam-cards-grid" data-exam-list="gerede">
+            <!-- Sınav 1 -->
+            <div class="exam-card" data-exam-type="yks">
+              <div class="exam-card__top">
+                <span class="publisher-badge">ÖZDEBİR YAYINLARI • TG-4</span>
+                <span class="status-badge status-badge--open">Kayıt Açık</span>
+              </div>
+              <h4>Özdebir Türkiye Geneli YKS (TYT &amp; AYT) Kurumsal Deneme</h4>
+              <div class="exam-meta">
+                <span>🎓 11, 12. Sınıf &amp; Mezun</span>
+                <span>📅 Cumartesi - Pazar (2 Oturum)</span>
+                <span>📍 Gerede Kampüsü</span>
+              </div>
+              <p class="exam-note">Gerede’deki lise ve mezun öğrenciler için Türkiye, Bolu ve Gerede sıralamalı, mikro-konu analizli ÖSYM provası.</p>
+              <div class="exam-card__bottom">
+                <span class="exam-quota">Son 12 Dış Kontenjan</span>
+                <button
+                  type="button"
+                  class="btn-exam-apply"
+                  data-register-exam="Özdebir Türkiye Geneli YKS (TYT-AYT) Denemesi"
+                  data-exam-branch="Gerede VIP Şubesi"
+                >
+                  Sınava Başvur →
+                </button>
+              </div>
+            </div>
+
+            <!-- Sınav 2 -->
+            <div class="exam-card" data-exam-type="lgs">
+              <div class="exam-card__top">
+                <span class="publisher-badge">ÖZDEBİR YAYINLARI • LGS TG-4</span>
+                <span class="status-badge status-badge--open">Kayıt Açık</span>
+              </div>
+              <h4>Özdebir Türkiye Geneli 8. Sınıf LGS Tam Prova Sınavı</h4>
+              <div class="exam-meta">
+                <span>🎓 Ortaokul 8. Sınıf</span>
+                <span>📅 Cumartesi 09:30 (Sözel + Sayısal)</span>
+                <span>📍 Gerede Kampüsü</span>
+              </div>
+              <p class="exam-note">İki oturumlu gerçek LGS uygulaması, Türkiye geneli yüzdelik dilim hesabı ve Gerede şubemizde karne analizi.</p>
+              <div class="exam-card__bottom">
+                <span class="exam-quota">Son 9 Dış Kontenjan</span>
+                <button
+                  type="button"
+                  class="btn-exam-apply"
+                  data-register-exam="Özdebir Türkiye Geneli 8. Sınıf LGS Denemesi"
+                  data-exam-branch="Gerede VIP Şubesi"
+                >
+                  Sınava Başvur →
+                </button>
+              </div>
+            </div>
+
+            <!-- Sınav 3 -->
+            <div class="exam-card" data-exam-type="yks">
+              <div class="exam-card__top">
+                <span class="publisher-badge">3D YAYINLARI • SIMÜLASYON</span>
+                <span class="status-badge status-badge--open">Kayıt Açık</span>
+              </div>
+              <h4>3D Yayınları Türkiye Geneli TYT - AYT Derece Sınavı</h4>
+              <div class="exam-meta">
+                <span>🎓 11, 12. Sınıf &amp; Mezun</span>
+                <span>📅 Cuma - Cumartesi Oturumları</span>
+                <span>📍 Gerede Kampüsü</span>
+              </div>
+              <p class="exam-note">Video çözümlü, ÖSYM zorluk seviyesinde yeni nesil sorular ve optik okuma sonrası anında dijital karne.</p>
+              <div class="exam-card__bottom">
+                <span class="exam-quota">Kontenjan Mevcut</span>
+                <button
+                  type="button"
+                  class="btn-exam-apply"
+                  data-register-exam="3D Yayınları Türkiye Geneli TYT-AYT Sınavı"
+                  data-exam-branch="Gerede VIP Şubesi"
+                >
+                  Sınava Başvur →
+                </button>
+              </div>
+            </div>
+
+            <!-- Sınav 4 -->
+            <div class="exam-card" data-exam-type="lgs">
+              <div class="exam-card__top">
+                <span class="publisher-badge">TÖDER &amp; HIZ YAYINLARI</span>
+                <span class="status-badge status-badge--open">Kayıt Açık</span>
+              </div>
+              <h4>Türkiye Geneli Ortaokul 7 &amp; 8. Sınıf LGS Kurumsal Deneme</h4>
+              <div class="exam-meta">
+                <span>🎓 Ortaokul 7. ve 8. Sınıf</span>
+                <span>📅 Pazar 10:00 (Gerede Merkez)</span>
+                <span>📍 Gerede Kampüsü</span>
+              </div>
+              <p class="exam-note">Yeni nesil muhakeme sorularıyla Türkiye geneli sıralama tespiti ve rehberlik servisimizle birebir karne yorumlama.</p>
+              <div class="exam-card__bottom">
+                <span class="exam-quota">Kontenjan Mevcut</span>
+                <button
+                  type="button"
+                  class="btn-exam-apply"
+                  data-register-exam="TÖDER & Hız Yayınları Türkiye Geneli LGS Denemesi"
+                  data-exam-branch="Gerede VIP Şubesi"
+                >
+                  Sınava Başvur →
+                </button>
+              </div>
+            </div>
+
+            <!-- Sınav 5 -->
+            <div class="exam-card" data-exam-type="yks">
+              <div class="exam-card__top">
+                <span class="publisher-badge">TÖDER &amp; BİLGİ SARMAL</span>
+                <span class="status-badge status-badge--open">Ön Kayıt</span>
+              </div>
+              <h4>TÖDER Türkiye Geneli YKS-2 (TYT + AYT) Sınavı</h4>
+              <div class="exam-meta">
+                <span>🎓 12. Sınıf &amp; Mezun</span>
+                <span>📅 Hafta Sonu 10:00</span>
+                <span>📍 Gerede Kampüsü</span>
+              </div>
+              <p class="exam-note">Gerede şubemizde gerçek sınav disipliniyle uygulanan, yüksek katılımlı Türkiye Geneli TYT-AYT sıralama sınavı.</p>
+              <div class="exam-card__bottom">
+                <span class="exam-quota">Ön Kayıt Alınıyor</span>
+                <button
+                  type="button"
+                  class="btn-exam-apply"
+                  data-register-exam="TÖDER Türkiye Geneli YKS-2 Sınavı"
+                  data-exam-branch="Gerede VIP Şubesi"
+                >
+                  Sınava Başvur →
+                </button>
+              </div>
+            </div>
+
+            <!-- Sınav 6 -->
+            <div class="exam-card" data-exam-type="lgs">
+              <div class="exam-card__top">
+                <span class="publisher-badge">OKYANUS &amp; PALME TG</span>
+                <span class="status-badge status-badge--open">Ön Kayıt</span>
+              </div>
+              <h4>Türkiye Geneli 5, 6, 7 ve 8. Sınıf Kazanım &amp; LGS Sınavı</h4>
+              <div class="exam-meta">
+                <span>🎓 Ortaokul 5, 6, 7, 8. Sınıf</span>
+                <span>📅 Cumartesi 10:00 / 14:00</span>
+                <span>📍 Gerede Kampüsü</span>
+              </div>
+              <p class="exam-note">Ortaokul ara sınıflar ve 8. sınıflar için ülke genelinde başarı yüzdesi ve konu kazanım haritası çıkaran kurumsal sınav.</p>
+              <div class="exam-card__bottom">
+                <span class="exam-quota">Ön Kayıt Alınıyor</span>
+                <button
+                  type="button"
+                  class="btn-exam-apply"
+                  data-register-exam="Okyanus & Palme Türkiye Geneli Ortaokul Denemesi"
+                  data-exam-branch="Gerede VIP Şubesi"
+                >
+                  Sınava Başvur →
+                </button>
+              </div>
+            </div>
+
+            <!-- Sınav 7: Bursluluk -->
+            <div class="exam-card exam-card--featured" data-exam-type="bursluluk">
+              <div class="exam-card__top">
+                <span class="publisher-badge">PINAR ALPER VIP • ÖZEL</span>
+                <span class="status-badge status-badge--free">Ücretsiz Başvuru</span>
+              </div>
+              <h4>Pınar Alper VIP Gerede Bursluluk &amp; Akademik Kabul Sınavı</h4>
+              <div class="exam-meta">
+                <span>🎓 4, 5, 6, 7, 8, 9, 10 ve 11. Sınıflar</span>
+                <span>📅 Cumartesi &amp; Pazar Seansları</span>
+                <span>📍 Gerede Kampüsü</span>
+              </div>
+              <p class="exam-note">Gerede şubemiz için %100’e varan VIP eğitim bursu imkanı ve sınava giren her öğrenciye detaylı akademik analiz raporu.</p>
+              <div class="exam-card__bottom">
+                <span class="exam-quota">Ücretsiz Sınav Giriş Belgesi</span>
+                <button
+                  type="button"
+                  class="btn-exam-apply"
+                  data-register-exam="Pınar Alper VIP Gerede Bursluluk ve Kabul Sınavı"
+                  data-exam-branch="Gerede VIP Şubesi"
+                >
+                  Ücretsiz Kayıt Ol →
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. HARİTADA KONUM & ULAŞIM (GEREDE ŞUBESİ) -->
+        <article class="branch-section" id="gerede-harita" data-section="sec-harita" data-cat-group="harita">
+          <div class="section-header">
+            <span class="section-kicker">04 • HARİTADA KONUM • GEREDE ŞUBESİ</span>
+            <h2 class="section-title">Gerede Şubesi Konum ve Ulaşım</h2>
+            <p class="section-desc">
+              Gerede ilçe merkezinde, Cumhuriyet Meydanı ve okullar bölgesine yürüme mesafesinde güvenli ve kolay ulaşılabilir VIP kampüs.
+            </p>
+          </div>
+
+          <div class="location-layout">
+            <div class="map-frame-card">
+              <div class="map-frame-card__header">
+                <span>📍 Pınar Alper VIP Akademi — Gerede Kampüsü</span>
+                <a
+                  href="https://www.google.com/maps/search/?api=1&amp;query=Gerede+Merkez+Bolu"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="map-external-link"
+                >
+                  Google Haritalar’da Yol Tarifi Al ↗
+                </a>
+              </div>
+              <div class="map-embed-wrap">
+                <iframe
+                  title="Pınar Alper VIP Akademi Gerede Şubesi Harita Konumu"
+                  src="https://www.google.com/maps?q=40.8005,32.1969&amp;hl=tr&amp;z=15&amp;output=embed"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                ></iframe>
+              </div>
+            </div>
+
+            <div class="location-details-grid">
+              <div class="loc-detail-box">
+                <strong>🏛️ Açık Adres (Gerede)</strong>
+                <p>Kitirler Mah. Atatürk Bulvarı Cumhuriyet Meydanı No: 24 Kat: 2, Gerede / BOLU</p>
+              </div>
+              <div class="loc-detail-box">
+                <strong>🚌 Ulaşım &amp; Merkez Yakınlığı</strong>
+                <p>Gerede Cumhuriyet Meydanı’na ve ilçe merkezindeki ortaokul/liselere 3-5 dakika yürüme mesafesindedir.</p>
+              </div>
+              <div class="loc-detail-box">
+                <strong>🛡️ Kampüs Güvenliği</strong>
+                <p>Kontrollü bina girişi, sessiz VIP çalışma katı, veli bilgilendirme sistemi ve görüşme odası mevcuttur.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. İLETİŞİM BİLGİLERİ & VIP RANDEVU FORMU (GEREDE ŞUBESİ) -->
+        <article class="branch-section" id="gerede-iletisim" data-section="sec-iletisim" data-cat-group="iletisim">
+          <div class="section-header">
+            <span class="section-kicker">05 • İLETİŞİM &amp; ÖN KAYIT • GEREDE ŞUBESİ</span>
+            <h2 class="section-title">Gerede Şubesi İletişim ve Akademik Randevu</h2>
+            <p class="section-desc">
+              Gerede şubemizi ziyaret etmek, Türkiye Geneli sınavlara kayıt yaptırmak veya çocuğunuz için birebir akademik planlama görüşmesi oluşturmak için formu doldurun.
+            </p>
+          </div>
+
+          <div class="contact-grid">
+            <div class="contact-info-cards">
+              <div class="c-info-item">
+                <span class="c-info-item__icon">📞</span>
+                <div>
+                  <small>Gerede Şube Sabit &amp; VIP Danışma Hattı</small>
+                  <a href="tel:+903743110014">0 (374) 311 00 14</a>
+                  <a href="tel:+905423741402">0 (542) 374 14 02</a>
+                </div>
+              </div>
+
+              <div class="c-info-item">
+                <span class="c-info-item__icon">💬</span>
+                <div>
+                  <small>WhatsApp Öğrenci &amp; Veli Destek (Gerede)</small>
+                  <a href="https://wa.me/905423741402" target="_blank" rel="noopener noreferrer">
+                    WhatsApp’tan Hızlı Bilgi Al (0542 374 14 02) ↗
+                  </a>
+                </div>
+              </div>
+
+              <div class="c-info-item">
+                <span class="c-info-item__icon">🕒</span>
+                <div>
+                  <small>Çalışma &amp; VIP Kütüphane Saatleri</small>
+                  <span>Pazartesi – Pazar: 08:30 – 21:00</span>
+                </div>
+              </div>
+
+              <div class="c-info-item">
+                <span class="c-info-item__icon">✉️</span>
+                <div>
+                  <small>Kurumsal E-Posta</small>
+                  <a href="mailto:gerede@pinaralpervip.com">gerede@pinaralpervip.com</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Gerede Şubesi Hızlı Randevu & Bilgi Formu -->
+            <form class="branch-contact-form" data-branch-form="Gerede VIP Şubesi">
+              <h3>Gerede Şubesi VIP Randevu &amp; Bilgi Formu</h3>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="geredeName">Öğrenci veya Veli Adı Soyadı</label>
+                  <input type="text" id="geredeName" name="fullName" required placeholder="Örn: Zeynep Kaya" />
+                </div>
+                <div class="form-field">
+                  <label for="geredePhone">Telefon Numarası</label>
+                  <input type="tel" id="geredePhone" name="phone" required placeholder="05XX XXX XX XX" />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="geredeGrade">Sınıf / Kademe</label>
+                  <select id="geredeGrade" name="grade" required>
+                    <option value="">Sınıf Seçiniz...</option>
+                    <option value="5. Sınıf (Ortaokul VIP)">5. Sınıf (Ortaokul VIP)</option>
+                    <option value="6. Sınıf (Ortaokul VIP)">6. Sınıf (Ortaokul VIP)</option>
+                    <option value="7. Sınıf (Erken LGS VIP)">7. Sınıf (Erken LGS VIP)</option>
+                    <option value="8. Sınıf (LGS Derece VIP)">8. Sınıf (LGS Derece VIP)</option>
+                    <option value="9. Sınıf (Lise VIP)">9. Sınıf (Lise VIP)</option>
+                    <option value="10. Sınıf (Lise VIP)">10. Sınıf (Lise VIP)</option>
+                    <option value="11. Sınıf (TYT-AYT Erken VIP)">11. Sınıf (TYT-AYT Erken VIP)</option>
+                    <option value="12. Sınıf (YKS Derece VIP)">12. Sınıf (YKS Derece VIP)</option>
+                    <option value="Mezun (YKS Tam Gün VIP)">Mezun (YKS Tam Gün VIP)</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="geredeTopic">Başvuru Konusu</label>
+                  <select id="geredeTopic" name="topic">
+                    <option value="VIP Dershane Kayıt & Ücret Bilgisi">VIP Dershane Kayıt &amp; Ücret Bilgisi</option>
+                    <option value="Türkiye Geneli Deneme Kulübü">Türkiye Geneli Deneme Kulübü</option>
+                    <option value="Ücretsiz Seviye Tespit & Koçluk Görüşmesi">Ücretsiz Seviye Tespit &amp; Koçluk Görüşmesi</option>
+                    <option value="Bursluluk Sınavı Başvurusu">Bursluluk Sınavı Başvurusu</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="geredeMsg">Notunuz (İsteğe Bağlı)</label>
+                <textarea id="geredeMsg" name="message" rows="2" placeholder="Hedeflediğiniz okul/bölüm veya sormak istediğiniz detay..."></textarea>
+              </div>
+
+              <button type="submit" class="btn-primary btn-full">
+                Gerede Şubesi Randevu Talebi Gönder
+              </button>
+              <div class="form-feedback" aria-live="polite"></div>
+            </form>
+          </div>
+        </article>
+
+        <!-- Şube Alt Bilgi -->
+        <footer class="branch-footer">
+          <img src="assets/monogram-black.svg" alt="PA" class="branch-footer__mono" />
+          <p>© 2026 Pınar Alper VIP Akademi • <strong>Gerede Şubesi</strong> (Beyaz &amp; Siyah VIP Kampüs)</p>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       MODAL 1: TÜRKİYE GENELİ SINAV BAŞVURU & SINAV GİRİŞ BELGESİ OLUŞTURUCU
+       ========================================================================= -->
+  <div class="modal-backdrop" id="examModal" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="examModalTitle">
+      <button type="button" class="modal-close" id="closeExamModal" aria-label="Kapat">✕</button>
+      <div class="modal-header">
+        <span class="modal-kicker">TÜRKİYE GENELİ SINAV MERKEZİ • ONLINE KAYIT</span>
+        <h3 id="examModalTitle">Türkiye Geneli Deneme Sınavı Başvurusu</h3>
+        <p id="examModalSub">Bolu Merkez veya Gerede şubemizde uygulanan Türkiye Geneli sınavlar için sınav giriş kaydınızı oluşturun.</p>
+      </div>
+
+      <form id="examRegistrationForm" class="modal-form">
+        <div class="form-row">
+          <div class="form-field">
+            <label for="modalBranchSelect">Sınava Girilecek Şube</label>
+            <select id="modalBranchSelect" name="branch" required>
+              <option value="Bolu Merkez VIP Şubesi">Sol • Bolu Merkez VIP Şubesi (İzzet Baysal Cad.)</option>
+              <option value="Gerede VIP Şubesi">Sağ • Gerede VIP Şubesi (Cumhuriyet Meydanı)</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="modalExamSelect">Seçilen Türkiye Geneli Sınav</label>
+            <select id="modalExamSelect" name="examName" required>
+              <option value="Özdebir Türkiye Geneli YKS (TYT-AYT) Denemesi">Özdebir Türkiye Geneli YKS (TYT-AYT) Denemesi</option>
+              <option value="Özdebir Türkiye Geneli 8. Sınıf LGS Denemesi">Özdebir Türkiye Geneli 8. Sınıf LGS Denemesi</option>
+              <option value="3D Yayınları Türkiye Geneli TYT-AYT Sınavı">3D Yayınları Türkiye Geneli TYT-AYT Sınavı</option>
+              <option value="TÖDER &amp; Hız Yayınları Türkiye Geneli LGS Denemesi">TÖDER &amp; Hız Yayınları Türkiye Geneli LGS Denemesi</option>
+              <option value="TÖDER Türkiye Geneli YKS-2 Sınavı">TÖDER Türkiye Geneli YKS-2 Sınavı</option>
+              <option value="Okyanus &amp; Palme Türkiye Geneli Ortaokul Denemesi">Okyanus &amp; Palme Türkiye Geneli Ortaokul Denemesi</option>
+              <option value="Pınar Alper VIP Bursluluk ve Kabul Sınavı">Pınar Alper VIP Bursluluk ve Kabul Sınavı (Ücretsiz)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="modalStudentName">Öğrenci Adı Soyadı</label>
+            <input type="text" id="modalStudentName" name="studentName" required placeholder="Ad Soyad" />
+          </div>
+          <div class="form-field">
+            <label for="modalStudentPhone">Öğrenci / Veli Cep Telefonu</label>
+            <input type="tel" id="modalStudentPhone" name="studentPhone" required placeholder="05XX XXX XX XX" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="modalStudentGrade">Sınıf / Alan</label>
+            <select id="modalStudentGrade" name="studentGrade" required>
+              <option value="8. Sınıf (LGS)">8. Sınıf (LGS)</option>
+              <option value="7. Sınıf (Ortaokul)">7. Sınıf (Ortaokul)</option>
+              <option value="6. Sınıf (Ortaokul)">6. Sınıf (Ortaokul)</option>
+              <option value="5. Sınıf (Ortaokul)">5. Sınıf (Ortaokul)</option>
+              <option value="12. Sınıf - Sayısal (YKS)">12. Sınıf - Sayısal (YKS)</option>
+              <option value="12. Sınıf - Eşit Ağırlık (YKS)">12. Sınıf - Eşit Ağırlık (YKS)</option>
+              <option value="12. Sınıf - Sözel (YKS)">12. Sınıf - Sözel (YKS)</option>
+              <option value="Mezun - Sayısal / EA (YKS)">Mezun - Sayısal / EA (YKS)</option>
+              <option value="11. Sınıf (TYT-AYT)">11. Sınıf (TYT-AYT)</option>
+              <option value="9 / 10. Sınıf (Lise)">9 / 10. Sınıf (Lise)</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="modalSessionSelect">Tercih Edilen Oturum</label>
+            <select id="modalSessionSelect" name="session" required>
+              <option value="Cumartesi Sabah Oturumu (09:30)">Cumartesi Sabah Oturumu (09:30)</option>
+              <option value="Cumartesi Öğleden Sonra (14:00)">Cumartesi Öğleden Sonra (14:00)</option>
+              <option value="Pazar Sabah Oturumu (10:00)">Pazar Sabah Oturumu (10:00)</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-modal-submit">
+          Sınav Giriş Kaydını Tamamla &amp; Belge Oluştur
+        </button>
+      </form>
+
+      <!-- Başvuru Sonrası Otomatik Oluşturulan Sınav Giriş Kartı -->
+      <div class="exam-pass-ticket" id="examPassTicket" hidden>
+        <div class="exam-pass-ticket__badge">✓ SINAV ÖN KAYDINIZ ONAYLANDI</div>
+        <h4>PINAR ALPER VIP AKADEMİ — SINAV GİRİŞ BELGESİ</h4>
+        <div class="ticket-grid">
+          <div><small>Öğrenci Adı Soyadı:</small><strong id="ticketName">-</strong></div>
+          <div><small>Şube / Sınav Merkezi:</small><strong id="ticketBranch">-</strong></div>
+          <div><small>Sınav Adı:</small><strong id="ticketExam">-</strong></div>
+          <div><small>Sınıf &amp; Oturum:</small><strong id="ticketSession">-</strong></div>
+          <div><small>Sınav Kayıt Kodu:</small><strong id="ticketCode">PA-2026-8419</strong></div>
+          <div><small>Durum:</small><strong>Salon &amp; Optik Ayrıldı</strong></div>
+        </div>
+        <p class="ticket-note">Sınav saatinden 20 dakika önce seçtiğiniz şubemizde (Bolu Merkez veya Gerede) bulunmanız yeterlidir. Danışma birimimiz SMS ile salon numaranızı iletecektir.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 2: ÖRNEK TÜRKİYE GENELİ MİKRO-KONU ANALİZ KARNESİ ÖNİZLEME
+       ========================================================================= -->
+  <div class="modal-backdrop" id="reportModal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog--wide" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
+      <button type="button" class="modal-close" id="closeReportModal" aria-label="Kapat">✕</button>
+      <div class="modal-header">
+        <span class="modal-kicker" id="reportModalBranchKicker">PINAR ALPER VIP AKADEMİ • ÖLÇME VE DEĞERLENDİRME</span>
+        <h3 id="reportModalTitle">Örnek Türkiye Geneli Sınav Karnesi &amp; Kazanım Analizi</h3>
+        <p>Her Türkiye Geneli deneme sınavı sonrasında öğrencilerimize sunulan Türkiye/İl/Şube yüzdelik dilim ve birebir etüt reçetesi örneği:</p>
+      </div>
+
+      <div class="sample-report-box">
+        <div class="sample-report-summary">
+          <div class="sr-metric">
+            <small>Türkiye Geneli Katılımcı</small>
+            <strong>148.620 Öğrenci</strong>
+          </div>
+          <div class="sr-metric">
+            <small>Türkiye Yüzdelik Dilim</small>
+            <strong>%1,42 (Derece Grubu)</strong>
+          </div>
+          <div class="sr-metric">
+            <small>Şube / İl Sıralaması</small>
+            <strong>Bolu İl 14.’sü / Şube 2.’si</strong>
+          </div>
+          <div class="sr-metric">
+            <small>Atanan Birebir Etüt</small>
+            <strong>3 Nokta Atışı Kazanım</strong>
+          </div>
+        </div>
+
+        <div class="sample-bars">
+          <div class="s-bar-row">
+            <span>Matematik &amp; Geometri (36 D / 2 Y / 35,50 Net)</span>
+            <div class="s-bar-track"><div class="s-bar-fill" style="width: 89%"></div></div>
+            <strong>%89 Başarı</strong>
+          </div>
+          <div class="s-bar-row">
+            <span>Türkçe &amp; Paragraf Muhakeme (37 D / 3 Y / 36,25 Net)</span>
+            <div class="s-bar-track"><div class="s-bar-fill" style="width: 91%"></div></div>
+            <strong>%91 Başarı</strong>
+          </div>
+          <div class="s-bar-row">
+            <span>Fen Bilimleri (18 D / 1 Y / 17,75 Net)</span>
+            <div class="s-bar-track"><div class="s-bar-fill" style="width: 90%"></div></div>
+            <strong>%90 Başarı</strong>
+          </div>
+          <div class="s-bar-row">
+            <span>Sosyal Bilimler (17 D / 2 Y / 16,50 Net)</span>
+            <div class="s-bar-track"><div class="s-bar-fill" style="width: 84%"></div></div>
+            <strong>%84 Başarı</strong>
+          </div>
+        </div>
+
+        <div class="sample-prescription">
+          <strong>📌 Otomatik Oluşturulan VIP Etüt Reçetesi:</strong>
+          <p>
+            Öğrencimizin bu sınavda kaçırdığı <em>"Türev Maksimum-Minimum Problemleri"</em> ve <em>"Elektrik Alan &amp; Sığaçlar"</em> kazanımları için Çarşamba 16:30 ve Cuma 17:15 saatlerine 2 seans birebir soru çözüm ofisi etüdü tanımlanmıştır.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
